@@ -62,15 +62,19 @@ export const premios = lista => lista.map((p, i) => medalla(i) + ' ' + fmt(p)).j
 export function Avatar({ r }) {
   const me = useMe();
   const [fallo, setFallo] = useState(0);
-  const v = r.yo ? me?.foto : r.foto;
-  const url = r.yo ? me?.fotoUrl : r.fotoUrl;
+  const clan = !!r.cref;
+  const v = clan || !r.yo ? r.foto : me?.foto;
+  const url = clan ? null : r.yo ? me?.fotoUrl : r.fotoUrl;
   useEffect(() => { setFallo(0); }, [v, url]);
   const inicial = (String(r.nombre || '?').trim().charAt(0) || '?').toUpperCase();
   const ref = !r.yo && r.ref ? '&ref=' + encodeURIComponent(r.ref) : '';
+  const origen = clan
+    ? `${API}/api/clan/foto?v=${encodeURIComponent(v)}&c=${encodeURIComponent(r.cref)}`
+    : url && !fallo ? url : `${API}/api/foto?v=${encodeURIComponent(v)}${ref}`;
   return (
     <span className="rav" aria-hidden="true">
       <span>{inicial}</span>
-      {v && fallo < (url ? 2 : 1) ? <img src={url && !fallo ? url : `${API}/api/foto?v=${encodeURIComponent(v)}${ref}`} alt="" decoding="async" loading="lazy" onError={() => setFallo(f => f + 1)} /> : null}
+      {v && fallo < (url ? 2 : 1) ? <img src={origen} alt="" decoding="async" loading="lazy" onError={() => setFallo(f => f + 1)} /> : null}
     </span>
   );
 }

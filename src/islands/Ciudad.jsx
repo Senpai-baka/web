@@ -9,6 +9,8 @@ import Mercader from './ciudad/Mercader.jsx';
 import Casino from './ciudad/Casino.jsx';
 import Dados from './ciudad/Dados.jsx';
 import Altar from './ciudad/Altar.jsx';
+import Loteria from './ciudad/Loteria.jsx';
+import Templo from './ciudad/Templo.jsx';
 import Arena from './ciudad/Arena.jsx';
 import Jugadores from './ciudad/Jugadores.jsx';
 
@@ -17,8 +19,10 @@ const DISTRITOS = [
   ['negocios', 'Negocios', <><path d="M4 9 L6 4 H18 L20 9" /><path d="M5 9 V20 H19 V9" /><path d="M10 20 V14 H14 V20" /></>],
   ['mercader', 'Mercader', <><path d="M5 8 H19 L20 21 H4 Z" /><path d="M9 8 V6 A3 3 0 0 1 15 6 V8" /></>],
   ['casino', 'Casino', <><rect x="4" y="4" width="16" height="16" rx="3" /><circle cx="9" cy="9" r="1.1" /><circle cx="15" cy="9" r="1.1" /><circle cx="12" cy="12" r="1.1" /><circle cx="9" cy="15" r="1.1" /><circle cx="15" cy="15" r="1.1" /></>],
+  ['loteria', 'Lotería', <><path d="M3 8 H21 V11 A2 2 0 0 0 21 15 V18 H3 V15 A2 2 0 0 0 3 11 Z" /><path d="M14 9 V11 M14 13 V15" /></>],
   ['dados', 'Dados', <><rect x="3" y="10" width="11" height="11" rx="2.5" /><rect x="10" y="3" width="11" height="11" rx="2.5" /><circle cx="7" cy="14" r="1" /><circle cx="10" cy="17" r="1" /><circle cx="15.5" cy="8.5" r="1" /></>],
   ['altar', 'Altar', <path d="M12 3 L14.5 9.5 L21 12 L14.5 14.5 L12 21 L9.5 14.5 L3 12 L9.5 9.5Z" />],
+  ['templo', 'Templo', <><path d="M3 20 H21" /><path d="M5 20 V12 M10 20 V12 M14 20 V12 M19 20 V12" /><path d="M3 12 H21 L12 4 Z" /></>],
   ['arena', 'Arena', <><path d="M4 4 L15 15" /><path d="M13 17 L17 13" /><path d="M16 16 L20 20" /><path d="M20 4 L9 15" /><path d="M11 17 L7 13" /><path d="M8 16 L4 20" /></>],
   ['jugadores', 'Jugadores', <><circle cx="9" cy="8" r="3" /><path d="M3 20 C3 15 15 15 15 20" /><circle cx="17" cy="9" r="2.4" /><path d="M16 14 C19 14 21 16 21 19" /></>]
 ];
@@ -28,13 +32,15 @@ const SUBTITULO = {
   negocios: 'Compra, mejora y cobra lo que producen.',
   mercader: 'Compra ofertas y vende materiales cuando pasa de visita.',
   casino: 'Prueba tu suerte con lo que puedas perder.',
+  loteria: 'Compra boletos en los sorteos de tus grupos y gana el bote.',
   dados: 'Rétate a un duelo de dados contra otro jugador.',
   altar: 'Reliquias con bonos permanentes de ingresos.',
+  templo: 'Bendiciones temporales a cambio de monedas.',
   arena: 'Rétate con otros héroes, apuesta si quieres y sube en el ranking.',
   jugadores: 'Busca jugadores, mira su perfil o intenta robarles.'
 };
 
-const VISTAS = { banco: Banco, negocios: Negocios, mercader: Mercader, casino: Casino, dados: Dados, altar: Altar, arena: Arena, jugadores: Jugadores };
+const VISTAS = { banco: Banco, negocios: Negocios, mercader: Mercader, casino: Casino, loteria: Loteria, dados: Dados, altar: Altar, templo: Templo, arena: Arena, jugadores: Jugadores };
 
 const EDIFICIOS = [
   [0, 34, 22], [24, 58, 18], [44, 40, 24], [70, 74, 20], [92, 46, 22], [116, 64, 26], [144, 38, 18],
