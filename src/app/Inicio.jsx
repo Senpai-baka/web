@@ -101,15 +101,39 @@ const Hud = memo(function Hud({ me }) {
   );
 });
 
+const TEXTO_EVENTO = {
+  fiebre: 'Una profesión paga más y su maestría avanza más rápido en ese grupo.',
+  clima: 'Un clima forzado mejora tus ganancias según la actividad.',
+  doble: 'Tus monedas valen el doble al cazar, recolectar y cobrar recompensas.'
+};
+
+function EventoFila({ g, meT }) {
+  const vence = meT + g.restaS * 1000;
+  const resta = useDeAhora(ahora => (vence > ahora ? restaMin((vence - ahora) / 1000) : ''));
+  if (!resta) return null;
+  return (
+    <li>
+      <span>{g.emoji} {g.nombre} <span className="mut">· {g.grupo}</span></span>
+      <b>x{g.mult} · {resta}</b>
+    </li>
+  );
+}
+
 function EventoX2({ me, meT }) {
   const ev = me.evento;
   const vence = ev && ev.activo && ev.restaS > 0 ? meT + ev.restaS * 1000 : 0;
   const resta = useDeAhora(ahora => (vence > ahora ? restaMin((vence - ahora) / 1000) : ''));
+  const grupos = ev && Array.isArray(ev.grupos) ? ev.grupos : [];
   return (
     <div className="evento-x2 vidrio" id="evento-x2" hidden={!resta}>
       <div>
-        <strong>🎉 Evento <span id="ev-mult">x{ev ? ev.mult : 2}</span> acaba en <span id="ev-resta">{resta}</span></strong>
-        <p className="mut peq">Tus monedas valen el doble al cazar, recolectar y cobrar recompensas.</p>
+        <strong>{ev && ev.emoji ? ev.emoji : '🎉'} {ev && ev.nombre ? ev.nombre : 'Evento'} <span id="ev-mult">x{ev ? ev.mult : 2}</span> acaba en <span id="ev-resta">{resta}</span></strong>
+        <p className="mut peq">{TEXTO_EVENTO[ev && ev.tipo] || TEXTO_EVENTO.doble}</p>
+        {grupos.length > 0 && (
+          <ul className="ev-grupos mut peq">
+            {grupos.map((g, i) => <EventoFila key={i + g.grupo} g={g} meT={meT} />)}
+          </ul>
+        )}
       </div>
     </div>
   );
