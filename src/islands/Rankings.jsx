@@ -1,7 +1,7 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { fmt } from '../lib/format.js';
 import { api } from '../lib/api.js';
-import { verJugador } from '../bridge/acciones.js';
+import { verJugador, verClan } from '../bridge/acciones.js';
 import { Sec, Vacio, Countdown, Kv, Avatar, plural } from './ui.jsx';
 
 const OPCIONES = [
@@ -55,8 +55,8 @@ function Nombre({ e }) {
 }
 
 function abrir(e) {
-  if (!e.pid) return {};
-  const ir = () => verJugador(e.pid);
+  const ir = e.pid ? () => verJugador(e.pid) : e.cref ? () => verClan(e.cref) : null;
+  if (!ir) return {};
   return { role: 'button', tabIndex: 0, onClick: ir, onKeyDown: ev => { if (ev.key === 'Enter') ir(); } };
 }
 

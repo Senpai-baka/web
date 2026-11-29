@@ -4,6 +4,8 @@ import { buscarClan, consultaClan } from '../bridge/acciones.js';
 import { Countdown, Fila, Sec, Titulo, Campo, Accion, Avatar, filas, plural, premios } from './ui.jsx';
 import Cabeza from './Cabeza.jsx';
 import FotoClan from './FotoClan.jsx';
+import AjustesClan from './AjustesClan.jsx';
+import { verClan } from '../bridge/acciones.js';
 
 const ARTE = (
   <svg viewBox="0 0 400 110" preserveAspectRatio="xMidYMax slice">
@@ -51,6 +53,7 @@ const REGISTRO = {
   subadmin: e => `${e.quien} nombró subadmin a ${e.objetivo}`,
   degradacion: e => `${e.quien} quitó a ${e.objetivo} como subadmin`,
   perk: e => `${e.quien} mejoró ${e.perk} al nivel ${e.nivel}`,
+  renombre: e => `${e.quien} cambió el nombre del clan a ${e.nombre}`,
   mision: e => `Misión del clan completada${e.monto ? ' (+' + fmt(e.monto) + ')' : ''}`
 };
 
@@ -155,6 +158,7 @@ function ClanPropio({ d, c }) {
         {c.foto ? <Avatar r={{ cref: c.clave, foto: c.foto, nombre: c.nombre }} /> : null}
         <div className="cl-quien">
           <h2>{c.nombre}</h2>
+          {c.lema ? <p className="cl-lema">{c.lema}</p> : null}
           <span className="etiq">{c.lider ? 'Líder' : c.rol === 'subadmin' ? 'Subadmin' : 'Miembro'}</span>
           {c.max ? <span className="mut peq">Nivel máximo {c.max}</span> : null}
         </div>
@@ -167,6 +171,7 @@ function ClanPropio({ d, c }) {
       </div>
 
       {c.lider && <FotoClan c={c} />}
+      {c.lider && <AjustesClan c={c} />}
 
       <div className="bloque vidrio">
         <Campo valor={dep} onCambio={setDep} ph="Cantidad a depositar" />
@@ -237,6 +242,24 @@ function SinClan({ d, base }) {
           <Accion ruta="/api/clan/crear" campos={{ nombre }} motivo={d.cartera < d.costoFundar && 'Te faltan monedas.'}>Fundar</Accion>
         </div>
       </div>
+      {d.abiertos && d.abiertos.length > 0 && (
+        <Sec k="cl-abiertos" titulo="Clanes abiertos" extra="Entra sin invitación">
+          <div className="lista">
+            {d.abiertos.map(x => (
+              <div key={x.cref} className="fil cl-abierto">
+                <button type="button" className="cl-ver" onClick={() => verClan(x.cref)}>
+                  <Avatar r={x} />
+                  <span className="nom">
+                    <strong>{x.nombre}</strong>
+                    <span className="mut peq">{x.lema || `Nv ${x.nivel} · ${x.miembros}/${x.cupo} miembros`}</span>
+                  </span>
+                </button>
+                <Accion ruta="/api/clan/unirse" cuerpo={{ clave: x.cref }} confirmar={`¿Unirte a ${x.nombre}?`}>Unirme</Accion>
+              </div>
+            ))}
+          </div>
+        </Sec>
+      )}
     </>
   );
 }
