@@ -44,7 +44,7 @@ export const inventarioSeccion = () => vista('inventario').invSel;
 export const cambiarInventario = s => en(['objetos', 'equipo', 'heroe', 'forja'], s) && fijar('inventario', { invSel: s });
 
 export const ciudadSeccion = () => vista('ciudad').ciudadSel;
-export const ciudadIr = s => en(['banco', 'negocios', 'mercader', 'casino', 'dados', 'altar', 'arena', 'jugadores'], s) && fijar('ciudad', { ciudadSel: s });
+export const ciudadIr = s => en(['banco', 'negocios', 'mercader', 'casino', 'loteria', 'dados', 'altar', 'templo', 'arena', 'jugadores'], s) && fijar('ciudad', { ciudadSel: s });
 export const buscarJugadores = q => fijar('ciudad', { jugQ: q || '' });
 export const consultaJugadores = () => vista('ciudad').jugQ;
 export const buscarArena = q => fijar('ciudad', { arenaQ: q || '' });
