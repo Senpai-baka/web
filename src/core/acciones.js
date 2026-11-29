@@ -81,6 +81,8 @@ export async function jugar(k) {
 
 const icono = ruta => ruta.includes('/gacha') || ruta.includes('/cartas') ? ICONOS.gacha
   : ruta.includes('/raid') || ruta.includes('/arena') ? ICONOS.raid
+    : ruta.includes('/templo') ? ICONOS.gacha
+    : ruta.includes('/loteria') ? ICONOS.dado
     : ruta.includes('/clan') ? ICONOS.clan
       : ruta.includes('/alquimia') ? ICONOS.alquimia
         : ruta.includes('/mundial') ? ICONOS.mundial
