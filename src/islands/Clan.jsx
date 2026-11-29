@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
 import { fmt, hace } from '../lib/format.js';
 import { buscarClan, consultaClan } from '../bridge/acciones.js';
-import { Countdown, Fila, Sec, Titulo, Campo, Accion, filas, plural, premios } from './ui.jsx';
+import { Countdown, Fila, Sec, Titulo, Campo, Accion, Avatar, filas, plural, premios } from './ui.jsx';
 import Cabeza from './Cabeza.jsx';
+import FotoClan from './FotoClan.jsx';
 
 const ARTE = (
   <svg viewBox="0 0 400 110" preserveAspectRatio="xMidYMax slice">
@@ -151,6 +152,7 @@ function ClanPropio({ d, c }) {
           <small>Nv</small>
           <b>{c.nivel}</b>
         </div>
+        {c.foto ? <Avatar r={{ cref: c.clave, foto: c.foto, nombre: c.nombre }} /> : null}
         <div className="cl-quien">
           <h2>{c.nombre}</h2>
           <span className="etiq">{c.lider ? 'Líder' : c.rol === 'subadmin' ? 'Subadmin' : 'Miembro'}</span>
@@ -163,6 +165,8 @@ function ClanPropio({ d, c }) {
         <div><b>+{c.bono}%</b><span>Bono de ingresos</span></div>
         <div><b>{fmt(g.pts)}</b><span>{g.puesto ? 'Guerra · puesto ' + g.puesto : 'Puntos de guerra'}</span></div>
       </div>
+
+      {c.lider && <FotoClan c={c} />}
 
       <div className="bloque vidrio">
         <Campo valor={dep} onCambio={setDep} ph="Cantidad a depositar" />
@@ -253,7 +257,7 @@ export default function Clan({ d, base }) {
               Premios al banco: {premios(g.premios)} (mínimo {g.minPuntos} pts)
             </p>
             {filas(g.ranking, 'Todavía nadie ha puntuado esta semana.', (x, i) => (
-              <Fila key={i} r={x} extra={plural(x.miembros)} valor={fmt(x.pts) + ' pts'} />
+              <Fila key={i} r={x} avatar extra={plural(x.miembros)} valor={fmt(x.pts) + ' pts'} />
             ))}
           </div>
         </Sec>
@@ -262,7 +266,7 @@ export default function Clan({ d, base }) {
       <Sec k="cl-top" titulo="Top clanes">
         <div className="lista">
           {filas(d.top, 'Aún no hay clanes.', (x, i) => (
-            <Fila key={i} r={x} extra={`Nv ${x.nivel} · ${plural(x.miembros)}`} valor={fmt(x.banco)} />
+            <Fila key={i} r={x} avatar extra={`Nv ${x.nivel} · ${plural(x.miembros)}`} valor={fmt(x.banco)} />
           ))}
         </div>
       </Sec>

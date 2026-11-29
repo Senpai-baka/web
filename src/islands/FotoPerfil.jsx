@@ -24,7 +24,7 @@ async function leerImagen(archivo) {
   });
 }
 
-async function prepararFoto(archivo) {
+export async function prepararFoto(archivo) {
   const img = await leerImagen(archivo);
   const w = img.width, h = img.height, lado = Math.min(w, h);
   if (!lado) throw new Error('imagen vacía');
