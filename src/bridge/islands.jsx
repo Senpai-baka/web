@@ -16,7 +16,8 @@ export const CARGAS = {
   encuentro: () => import('../islands/Encuentro.jsx'),
   alquimia: () => import('../islands/Alquimia.jsx'),
   mundial: () => import('../islands/Mundial.jsx'),
-  jugador: () => import('../islands/Jugador.jsx')
+  jugador: () => import('../islands/Jugador.jsx'),
+  clanperfil: () => import('../islands/ClanPerfil.jsx')
 };
 
 export const ISLAS = Object.fromEntries(Object.entries(CARGAS).map(([k, f]) => [k, lazy(f)]));

@@ -4,7 +4,7 @@ import { sincronizar } from '../core/reloj.js';
 
 const SEL0 = {
   perfilSel: 'ficha', invSel: 'equipo', tiendaSel: 'tienda', merPag: 1, subPag: 1, hogarSel: 'mascota', compPag: 1,
-  ciudadSel: 'banco', jugQ: '', pagoQ: '', arenaQ: '', dadosQ: '', gachaSel: 'invocar', gachaPag: 1, ctQ: '', ctRareza: '', ctOrden: '', ctMias: '', topSel: 'coleccionistas', gtQ: '', gtRef: '', serQ: '', serRef: '', serModo: '', conRef: '', gtPm: 1, gtPs: 1, gtMia: 0, gtSuya: 0, clanQ: '', jugRef: '', jugVolver: 'rankings',
+  ciudadSel: 'banco', jugQ: '', pagoQ: '', arenaQ: '', dadosQ: '', gachaSel: 'invocar', gachaPag: 1, ctQ: '', ctRareza: '', ctOrden: '', ctMias: '', topSel: 'coleccionistas', gtQ: '', gtRef: '', serQ: '', serRef: '', serModo: '', conRef: '', gtPm: 1, gtPs: 1, gtMia: 0, gtSuya: 0, clanQ: '', jugRef: '', jugVolver: 'rankings', clanRef: '', clanVolver: 'rankings',
 };
 const enc = encodeURIComponent;
 
@@ -37,6 +37,7 @@ export const RUTAS = {
   mundial: () => '/api/mundial',
   clan: () => '/api/clan?q=' + enc(sel.clanQ),
   jugador: () => '/api/perfil?ref=' + enc(sel.jugRef),
+  clanperfil: () => '/api/clan/perfil?c=' + enc(sel.clanRef),
 };
 
 export const hooks = { aviso: () => {}, sesionCaducada: () => {} };

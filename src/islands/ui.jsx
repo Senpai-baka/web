@@ -3,7 +3,7 @@ import { useAhora } from '../core/reloj.js';
 import { dur, fmt } from '../lib/format.js';
 import { API } from '../lib/api.js';
 import { useMe } from '../bridge/store.js';
-import { publicar, aviso, verJugador } from '../bridge/acciones.js';
+import { publicar, aviso, verJugador, verClan } from '../bridge/acciones.js';
 import { Icono } from './Icono.jsx';
 
 export const MEDALLA = ['🥇', '🥈', '🥉'];
@@ -80,7 +80,7 @@ export function Avatar({ r }) {
 }
 
 export function Fila({ r, extra, valor, avatar }) {
-  const ver = r.pid ? () => verJugador(r.pid) : null;
+  const ver = r.pid ? () => verJugador(r.pid) : r.cref ? () => verClan(r.cref) : null;
   const clic = ver ? { role: 'button', tabIndex: 0, onClick: ver, onKeyDown: ev => { if (ev.key === 'Enter') ver(); }, style: { cursor: 'pointer' } } : {};
   return (
     <div className={`fil ${r.yo || r.mio ? 'yo' : ''}`} {...clic}>
@@ -155,8 +155,8 @@ export function Sec({ k, titulo, extra, children, abierta }) {
 
 export const Titulo = ({ children, extra }) => <div className="sec"><h2>{children}</h2>{extra}</div>;
 
-export function Campo({ valor, onCambio, ph, texto, corto, monto, onEnter }) {
-  const extra = monto ? { maxLength: 16, autoComplete: 'off', autoCapitalize: 'off', spellCheck: false } : texto ? { maxLength: 24, autoComplete: 'off' } : { inputMode: 'numeric', min: 1 };
+export function Campo({ valor, onCambio, ph, texto, corto, monto, onEnter, max }) {
+  const extra = monto ? { maxLength: 16, autoComplete: 'off', autoCapitalize: 'off', spellCheck: false } : texto ? { maxLength: max || 24, autoComplete: 'off' } : { inputMode: 'numeric', min: 1 };
   return (
     <input
       className={corto ? 'txt corto' : 'txt'}

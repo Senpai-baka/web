@@ -17,6 +17,7 @@ export async function abrir(t, forzar) {
   }
   if (!TABS.includes(t)) t = 'inicio';
   if (t === 'jugador' && !store.sel.jugRef) t = 'rankings';
+  if (t === 'clanperfil' && !store.sel.clanRef) t = 'rankings';
   const cambio = e.tab !== t;
   if (cambio) {
     store.guardarPos(e.tab);
@@ -38,6 +39,17 @@ export function verJugador(ref) {
 }
 
 export const volverDeJugador = () => abrir(store.sel.jugVolver || 'rankings');
+
+export function verClan(ref) {
+  if (!ref) return undefined;
+  if (e.tab !== 'clanperfil') store.sel.clanVolver = e.tab;
+  store.sel.clanRef = ref;
+  store.olvidarPos('clanperfil');
+  delete store.cache.clanperfil;
+  return abrir('clanperfil', true);
+}
+
+export const volverDeClan = () => abrir(store.sel.clanVolver || 'rankings');
 
 export function irPerfil(seccion) {
   store.sel.perfilSel = seccion;

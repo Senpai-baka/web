@@ -2,7 +2,7 @@ import { sel, vista, fijar, notificar } from '../state/panel.js';
 import { e } from '../core/estado.js';
 import { publicar as publicarAccion } from '../core/acciones.js';
 import { aviso as avisoToast } from '../core/avisos.js';
-import { abrir, irPerfil, verJugador as verJugadorAjeno, volverDeJugador } from '../core/navegar.js';
+import { abrir, irPerfil, verJugador as verJugadorAjeno, volverDeJugador, verClan as verClanAjeno, volverDeClan } from '../core/navegar.js';
 import { salir } from '../core/sesion.js';
 import { vigilarGacha } from '../core/eventos.js';
 
@@ -12,6 +12,8 @@ export const irA = t => abrir(t);
 export const verJugador = ref => verJugadorAjeno(ref);
 export const volverJugador = () => volverDeJugador();
 export const jugadorRef = () => sel.jugRef;
+export const verClan = ref => verClanAjeno(ref);
+export const volverClan = () => volverDeClan();
 export const perfilIr = s => irPerfil(s);
 export const cerrarSesion = () => salir();
 export const vigilarFinGacha = fin => vigilarGacha(fin);
