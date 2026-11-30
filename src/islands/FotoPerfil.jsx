@@ -6,7 +6,7 @@ import { publicar, aviso } from '../bridge/acciones.js';
 const LADO = 192;
 const MAX_ORIGEN = 15 * 1024 * 1024;
 
-async function leerImagen(archivo) {
+export async function leerImagen(archivo) {
   if (window.createImageBitmap) {
     try { return await createImageBitmap(archivo, { imageOrientation: 'from-image' }); } catch (_) {  }
   }
