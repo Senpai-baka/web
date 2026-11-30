@@ -201,6 +201,39 @@
   width: 19px;
   height: 19px;
 }
+#t-inicio .pf-cuad.on {
+  background: rgba(205,184,255,.16);
+  box-shadow: inset 0 0 0 1px rgba(205,184,255,.55);
+}
+#t-inicio .pf-nota {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: var(--pf-card);
+  box-shadow: inset 0 0 0 1px rgba(205,190,235,.1);
+  animation: isla-inicio-entrada .22s ease-out both;
+}
+#t-inicio .pf-nota .em {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--pf-card-2);
+  font-size: 22px;
+}
+#t-inicio .pf-nota strong {
+  font: 800 15px/1.2 var(--font);
+}
+#t-inicio .pf-nota p {
+  margin-top: 2px;
+  font-size: 13px;
+  line-height: 1.4;
+}
 #t-inicio .pf-listas.hay {
   color: var(--oro);
 }
@@ -288,62 +321,6 @@
 #t-inicio .pf-card[hidden] {
   display: none;
 }
-#t-inicio .pf-stats {
-  display: grid;
-  grid-template-columns: repeat(3,minmax(0,1fr));
-  gap: 8px;
-  padding: 10px;
-}
-#t-inicio .pf-stat {
-  display: grid;
-  justify-items: center;
-  gap: 2px;
-  padding: 12px 6px 11px;
-  border-radius: 13px;
-  background: var(--pf-card-2);
-}
-#t-inicio .pf-stat svg {
-  width: 20px;
-  height: 20px;
-  margin-bottom: 4px;
-  color: var(--sakura);
-}
-#t-inicio .pf-stat b {
-  font: 800 22px/1.1 var(--font);
-  color: #fff;
-  font-variant-numeric: tabular-nums;
-}
-#t-inicio .pf-stat span {
-  font: 600 13px/1.2 var(--font);
-  color: var(--mut);
-}
-
-#t-inicio .pf-card.clima {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 16px 18px;
-}
-#t-inicio .pf-card.clima .em {
-  flex: none;
-  display: grid;
-  place-items: center;
-  width: 56px;
-  height: 56px;
-  border-radius: 16px;
-  background: var(--pf-card-2);
-  font-size: 30px;
-  filter: none;
-}
-#t-inicio .pf-card.clima strong {
-  font: 800 17px/1.2 var(--font);
-}
-#t-inicio .pf-card.clima p {
-  margin-top: 2px;
-  font-size: 13px;
-  line-height: 1.45;
-}
-
 #t-inicio .pf-card.evento-x2 {
   display: flex;
   padding: 16px 18px;
