@@ -9,6 +9,7 @@ export const CARGAS = {
   gacha: () => import('../islands/Gacha.jsx'),
   inventario: () => import('../islands/Inventario.jsx'),
   ficha: () => import('../islands/Perfil.jsx'),
+  ajustes: () => import('../islands/Ajustes.jsx'),
   ciudad: () => import('../islands/Ciudad.jsx'),
   tienda: () => import('../islands/Tienda.jsx'),
   hogar: () => import('../islands/Hogar.jsx'),

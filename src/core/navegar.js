@@ -58,6 +58,16 @@ export function irPerfil(seccion) {
   return abrir('ficha', true);
 }
 
+export function irAjustes() {
+  if (e.tab !== 'ajustes') store.sel.ajusteVolver = e.tab;
+  store.sel.ajusteSel = '';
+  store.olvidarPos('ajustes');
+  store.cache.ajustes = { d: {}, t: Date.now(), s: { ...store.sel } };
+  return abrir('ajustes');
+}
+
+export const cerrarAjustes = () => abrir(store.sel.ajusteVolver && store.sel.ajusteVolver !== 'ajustes' ? store.sel.ajusteVolver : 'inicio');
+
 export function irGacha() {
   const g = e.eventos.gacha;
   const ahora = Date.now();
