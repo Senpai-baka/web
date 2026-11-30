@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react';
-import { Sec, Accion, Avatar } from './ui.jsx';
+import { Accion, Avatar } from './ui.jsx';
 import { useMe } from '../bridge/store.js';
 import { publicar, aviso } from '../bridge/acciones.js';
 
@@ -61,7 +61,7 @@ export default function FotoPerfil() {
   };
 
   return (
-    <Sec k="perfil-foto" titulo="Foto de perfil" extra={me?.foto ? 'Personalizada' : 'Sin foto'}>
+    <div className="aj-pag">
       <div className="bloque vidrio fc-foto">
         <Avatar r={{ yo: true, nombre: me?.alias }} />
         <div className="fc-foto-c">
@@ -76,6 +76,6 @@ export default function FotoPerfil() {
         </div>
         <input ref={entrada} type="file" accept="image/*" hidden onChange={elegir} />
       </div>
-    </Sec>
+    </div>
   );
 }

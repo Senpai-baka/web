@@ -7,7 +7,7 @@ import { Pase } from './fichaUi.jsx';
 const num = v => fmt(Number(v || 0));
 
 const SUBTITULO = {
-  ficha: 'Tu ficha, estadísticas y cuenta.',
+  ficha: 'Tu ficha y tus estadísticas.',
   progreso: 'Misiones, logros, maestría y títulos.',
   historial: 'Tus últimos hallazgos.',
   owner: 'Estado del bot y de la web.'

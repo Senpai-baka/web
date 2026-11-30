@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react';
-import { Sec, Accion } from './ui.jsx';
+import { Accion } from './ui.jsx';
 import { useMe } from '../bridge/store.js';
 import { publicar, aviso } from '../bridge/acciones.js';
 import { API } from '../lib/api.js';
@@ -63,7 +63,7 @@ export default function BannerPerfil() {
   };
 
   return (
-    <Sec k="perfil-banner" titulo="Banner" extra={me?.banner ? 'Personalizado' : 'Predeterminado'}>
+    <div className="aj-pag">
       <div className="bloque vidrio fc-banner">
         <Vista key={me?.banner || 0} v={me?.banner} />
         <p className="mut peq">Se muestra arriba en tu Inicio. Se recorta en formato panorámico, así que una imagen horizontal queda mejor.</p>
@@ -76,6 +76,6 @@ export default function BannerPerfil() {
         </div>
         <input ref={entrada} type="file" accept="image/*" hidden onChange={elegir} />
       </div>
-    </Sec>
+    </div>
   );
 }
