@@ -1,6 +1,6 @@
 import React from 'react';
 import { useEstado } from '../core/estado.js';
-import { abrir } from '../core/navegar.js';
+import { irAjustes } from '../core/navegar.js';
 import { alternarAvisos, avisosActivos, avisosDisponibles } from '../core/avisos.js';
 
 const CAMPANA = (
@@ -28,7 +28,8 @@ function Campana() {
   );
 }
 
-export default function Cabecera({ panel, fino }) {
+export default function Cabecera({ panel, fino, oculta }) {
+  if (oculta) return null;
   return (
     <header className={fino ? 'top fino' : 'top'}>
       <a className="logo" href="/" aria-label="Isla">
@@ -37,7 +38,7 @@ export default function Cabecera({ panel, fino }) {
       </a>
       <div className="der-top" id="top-der" hidden={!panel}>
         <Campana />
-        <button className="ico" id="top-ajustes" type="button" aria-label="Ajustes y perfil" title="Ajustes y perfil" onClick={() => abrir('ficha')}>
+        <button className="ico" id="top-ajustes" type="button" aria-label="Ajustes y perfil" title="Ajustes y perfil" onClick={irAjustes}>
           {AJUSTES}
         </button>
       </div>

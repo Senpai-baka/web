@@ -19,7 +19,7 @@ import Nav from './Nav.jsx';
 import { Animacion, Hoja, Toast } from './Superposiciones.jsx';
 
 const Pestana = memo(TabHost);
-const TABS_LIBRES = new Set(['ficha', 'jugador']);
+const TABS_LIBRES = new Set(['ficha', 'jugador', 'ajustes']);
 
 export default function App() {
   const vista = useEstado(s => s.vista);
@@ -84,7 +84,7 @@ export default function App() {
     <>
       <div id="petalas" aria-hidden="true" />
       <main id="app" className={panel ? 'con-nav' : undefined}>
-        <Cabecera panel={panel} fino={panel && tab === 'inicio'} />
+        <Cabecera panel={panel} fino={panel && tab === 'inicio'} oculta={panel && tab === 'ajustes'} />
         <Login visible={vista === 'login'} />
         {vista === 'mantenimiento' && <Mantenimiento />}
         <section id="v-panel" hidden={!panel}>

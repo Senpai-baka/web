@@ -122,7 +122,7 @@ const Perfil = memo(function Perfil({ me, meT, irListas }) {
     <section className="pf" aria-label="Tu perfil">
       <Banner v={me.banner} />
       <div className="pf-in">
-        <div className="pf-izq">
+        <div className="pf-izq" role="button" tabIndex={0} aria-label="Ver mi ficha" onClick={() => abrir('ficha')} onKeyDown={ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); abrir('ficha'); } }}>
           <div className="pf-ava" id="hero-ava">
             <Ava me={me} t={96} />
             {me.prestigio ? <span className="pf-corona" title="Prestigio">★<b>{me.prestigio}</b></span> : null}
