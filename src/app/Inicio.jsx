@@ -11,16 +11,9 @@ import Svg from './Svg.jsx';
 import { Ava } from './Foto.jsx';
 import { API } from '../lib/api.js';
 import Decor from './Decor.jsx';
+import EventoFranja from './EventoFranja.jsx';
 
 const reducir = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-export function restaMin(s) {
-  const m = Math.max(1, Math.ceil(s / 60));
-  if (m < 60) return m + ' min';
-  const h = Math.floor(m / 60);
-  const r = m % 60;
-  return r ? h + ' h ' + r + ' min' : h + ' h';
-}
 
 function Monedas({ valor }) {
   const [mostrado, setMostrado] = useState(valor);
@@ -171,44 +164,6 @@ const Perfil = memo(function Perfil({ me, meT, irListas }) {
     </section>
   );
 });
-
-const TEXTO_EVENTO = {
-  fiebre: 'Una profesión paga más y su maestría avanza más rápido en ese grupo.',
-  clima: 'Un clima forzado mejora tus ganancias según la actividad.',
-  doble: 'Tus monedas valen el doble al cazar, recolectar y cobrar recompensas.'
-};
-
-function EventoFila({ g, meT }) {
-  const vence = meT + g.restaS * 1000;
-  const resta = useDeAhora(ahora => (vence > ahora ? restaMin((vence - ahora) / 1000) : ''));
-  if (!resta) return null;
-  return (
-    <li>
-      <span>{g.emoji} {g.nombre} <span className="mut">· {g.grupo}</span></span>
-      <b>x{g.mult} · {resta}</b>
-    </li>
-  );
-}
-
-function EventoX2({ me, meT }) {
-  const ev = me.evento;
-  const vence = ev && ev.activo && ev.restaS > 0 ? meT + ev.restaS * 1000 : 0;
-  const resta = useDeAhora(ahora => (vence > ahora ? restaMin((vence - ahora) / 1000) : ''));
-  const grupos = ev && Array.isArray(ev.grupos) ? ev.grupos : [];
-  return (
-    <div className="pf-card evento-x2" id="evento-x2" hidden={!resta}>
-      <div>
-        <strong>{ev && ev.emoji ? ev.emoji : '🎉'} {ev && ev.nombre ? ev.nombre : 'Evento'} <span id="ev-mult">x{ev ? ev.mult : 2}</span> acaba en <span id="ev-resta">{resta}</span></strong>
-        <p className="mut peq">{TEXTO_EVENTO[ev && ev.tipo] || TEXTO_EVENTO.doble}</p>
-        {grupos.length > 0 && (
-          <ul className="ev-grupos mut peq">
-            {grupos.map((g, i) => <EventoFila key={i + g.grupo} g={g} meT={meT} />)}
-          </ul>
-        )}
-      </div>
-    </div>
-  );
-}
 
 function Aro({ k, icono, prog, tot, rest, lista }) {
   return (
@@ -381,11 +336,11 @@ export default function Inicio() {
   return (
     <>
       <Perfil me={me} meT={meT} irListas={irListas} />
+      <EventoFranja me={me} meT={meT} />
       <Pestanas valor={pestana} cambiar={cambiar} />
       <div className={'pf-cuerpo' + (anima ? ' anima' : '')} key={pestana} role="tabpanel">
         {pestana === 'principal' ? (
           <>
-            <EventoX2 me={me} meT={meT} />
             <div className="grupo"><h2>Recolectar</h2><span className="mut peq">Cada actividad tiene su espera</span></div>
             <div className="rejilla" id="rejilla">{visibles.map(tarjeta)}</div>
             <div className="grupo"><h2>Recompensas</h2><span className="mut peq">Una vez cada cierto tiempo</span></div>
