@@ -210,8 +210,8 @@ const Recompensa = memo(function Recompensa({ k, a, tot, mult }) {
   const pct = Math.round((1 - frac) * 100);
   return (
     <div className={'rec ' + (lista ? 'lista' : 'espera')} id={'c-' + k} style={{ '--z': a.z }}>
-      <div className="rec-fondo"><Decor k={k} /></div>
-      <div className="rec-cab">
+      <div className="rec-arte">
+        <Decor k={k} />
         <div className="rec-aro">
           <svg viewBox="0 0 64 64" aria-hidden="true">
             <circle className="pista" cx="32" cy="32" r="29" />
@@ -219,20 +219,20 @@ const Recompensa = memo(function Recompensa({ k, a, tot, mult }) {
           </svg>
           <Svg html={ICONOS[a.ic]} />
         </div>
-        <div className="rec-tit">
-          <div className="rec-nom"><h3>{a.t}</h3><Mult k={k} mult={mult} /></div>
-          <p>{a.d}</p>
-        </div>
-        <span className="rec-est"><i />{lista ? 'Lista' : 'En espera'}</span>
       </div>
-      <div className="rec-pie">
-        <div className="rec-tiempo">
-          <b id={'t-' + k}>{lista ? 'Listo' : tiempo(rest)}</b>
-          <span>{lista ? 'Disponible ahora' : 'para volver a estar lista'}</span>
+      <div className="rec-cuerpo">
+        <div className="rec-top">
+          <div className="rec-nom"><h3>{a.t}</h3><Mult k={k} mult={mult} /></div>
+          <span className="rec-est"><i />{lista ? 'Lista' : 'En espera'}</span>
         </div>
-        <button className="accion" type="button" data-a={k} aria-disabled={String(!lista)} onClick={() => jugar(k)}>
-          {a.n}
-        </button>
+        <p className="rec-desc">{a.d}</p>
+        <div className="rec-pie">
+          <div className="rec-tiempo">
+            <b id={'t-' + k}>{lista ? 'Listo' : tiempo(rest)}</b>
+            <span>{lista ? 'Disponible ahora' : 'para volver'}</span>
+          </div>
+          <button className="accion" type="button" data-a={k} aria-disabled={String(!lista)} onClick={() => jugar(k)}>{a.n}</button>
+        </div>
       </div>
       <div className="rec-barra" aria-hidden="true"><i style={{ width: pct + '%' }} /></div>
     </div>
