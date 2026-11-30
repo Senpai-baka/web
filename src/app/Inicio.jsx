@@ -5,7 +5,7 @@ import { e, useEstado } from '../core/estado.js';
 import { useDeAhora } from '../core/reloj.js';
 import { useMe } from '../bridge/store.js';
 import { abrir, irGacha } from '../core/navegar.js';
-import { jugar, tiempo } from '../core/acciones.js';
+import { jugar, tiempo, saltarAnimacion } from '../core/acciones.js';
 import { estadoEventos } from '../core/eventos.js';
 import Svg from './Svg.jsx';
 import { Ava } from './Foto.jsx';
@@ -14,6 +14,21 @@ import Decor from './Decor.jsx';
 import EventoFranja from './EventoFranja.jsx';
 
 const reducir = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const CHISPAS = Array.from({ length: 8 }, (_, i) => i);
+
+function Actuando({ a }) {
+  return (
+    <div className="act" aria-hidden="true">
+      <div className="act-esc">
+        <div className={'dib ' + a.fx}>
+          <div className="chispas">{CHISPAS.map(i => <i key={i} style={{ '--a': i * 45 + 'deg', '--n': i }} />)}</div>
+          <div className="ondas"><i /><i /></div>
+          <span className="ic"><Svg html={ICONOS[a.ic]} /></span>
+        </div>
+      </div>
+    </div>
+  );
+}
 
 function Monedas({ valor }) {
   const [mostrado, setMostrado] = useState(valor);
@@ -185,18 +200,19 @@ function Mult({ k, mult }) {
 
 const Tarjeta = memo(function Tarjeta({ k, a, tot, mult, ancha }) {
   const fin = useEstado(s => s.fin[k]);
+  const actuando = useEstado(s => s.anim === k);
   const rest = useDeAhora(ahora => Math.max(0, Math.ceil((fin - ahora) / 1000)));
   const lista = rest === 0;
   const aro = <Aro k={k} icono={ICONOS[a.ic]} prog tot={tot} rest={rest} lista={lista} />;
-  const est = <p className="est"><i /><span id={'t-' + k}>{lista ? 'Listo' : tiempo(rest)}</span></p>;
+  const est = <p className="est"><i /><span id={'t-' + k}>{actuando ? a.v : lista ? 'Listo' : tiempo(rest)}</span></p>;
   const boton = (
-    <button className="accion" type="button" data-a={k} aria-disabled={String(!lista)} onClick={() => jugar(k)}>
-      {lista ? a.n : 'En espera'}
+    <button className="accion" type="button" data-a={k} aria-disabled={String(!lista)} onClick={() => (actuando ? saltarAnimacion() : jugar(k))}>
+      {actuando ? 'Saltar' : lista ? a.n : 'En espera'}
     </button>
   );
   return (
-    <div className={'zona' + (lista ? '' : ' espera') + (ancha ? ' ancha' : '')} id={'c-' + k} style={{ '--z': a.z }}>
-      <div className="arte"><Decor k={k} /><span className="zn">{a.l}</span>{aro}</div>
+    <div className={'zona' + (lista ? '' : ' espera') + (ancha ? ' ancha' : '') + (actuando ? ' actuando' : '')} id={'c-' + k} style={{ '--z': a.z }}>
+      <div className="arte"><Decor k={k} /><span className="zn">{a.l}</span>{aro}{actuando && <Actuando a={a} />}</div>
       <div className="zc">{est}<Mult k={k} mult={mult} />{boton}</div>
     </div>
   );
@@ -204,12 +220,13 @@ const Tarjeta = memo(function Tarjeta({ k, a, tot, mult, ancha }) {
 
 const Recompensa = memo(function Recompensa({ k, a, tot, mult }) {
   const fin = useEstado(s => s.fin[k]);
+  const actuando = useEstado(s => s.anim === k);
   const rest = useDeAhora(ahora => Math.max(0, Math.ceil((fin - ahora) / 1000)));
   const lista = rest === 0;
   const frac = lista ? 0 : Math.min(1, rest / tot);
   const pct = Math.round((1 - frac) * 100);
   return (
-    <div className={'rec ' + (lista ? 'lista' : 'espera')} id={'c-' + k} style={{ '--z': a.z }}>
+    <div className={'rec ' + (lista ? 'lista' : 'espera') + (actuando ? ' actuando' : '')} id={'c-' + k} style={{ '--z': a.z }}>
       <div className="rec-arte">
         <Decor k={k} />
         <div className="rec-aro">
@@ -219,19 +236,20 @@ const Recompensa = memo(function Recompensa({ k, a, tot, mult }) {
           </svg>
           <Svg html={ICONOS[a.ic]} />
         </div>
+        {actuando && <Actuando a={a} />}
       </div>
       <div className="rec-cuerpo">
         <div className="rec-top">
           <div className="rec-nom"><h3>{a.t}</h3><Mult k={k} mult={mult} /></div>
-          <span className="rec-est"><i />{lista ? 'Lista' : 'En espera'}</span>
+          <span className="rec-est"><i />{actuando ? 'En curso' : lista ? 'Lista' : 'En espera'}</span>
         </div>
         <p className="rec-desc">{a.d}</p>
         <div className="rec-pie">
           <div className="rec-tiempo">
-            <b id={'t-' + k}>{lista ? 'Listo' : tiempo(rest)}</b>
-            <span>{lista ? 'Disponible ahora' : 'para volver'}</span>
+            <b id={'t-' + k}>{actuando ? a.v : lista ? 'Listo' : tiempo(rest)}</b>
+            <span>{actuando ? 'Toca para saltar' : lista ? 'Disponible ahora' : 'para volver'}</span>
           </div>
-          <button className="accion" type="button" data-a={k} aria-disabled={String(!lista)} onClick={() => jugar(k)}>{a.n}</button>
+          <button className="accion" type="button" data-a={k} aria-disabled={String(!lista)} onClick={() => (actuando ? saltarAnimacion() : jugar(k))}>{actuando ? 'Saltar' : a.n}</button>
         </div>
       </div>
       <div className="rec-barra" aria-hidden="true"><i style={{ width: pct + '%' }} /></div>

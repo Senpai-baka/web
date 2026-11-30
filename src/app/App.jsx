@@ -16,7 +16,7 @@ import Mantenimiento from './Mantenimiento.jsx';
 import Bloqueo from './Bloqueo.jsx';
 import Inicio from './Inicio.jsx';
 import Nav from './Nav.jsx';
-import { Animacion, Hoja, Toast } from './Superposiciones.jsx';
+import { Hoja, Toast } from './Superposiciones.jsx';
 
 const Pestana = memo(TabHost);
 const TABS_LIBRES = new Set(['ficha', 'jugador', 'ajustes']);
@@ -98,7 +98,6 @@ export default function App() {
         </section>
       </main>
       <Nav panel={panel} listas={listas} />
-      <Animacion />
       <Hoja />
       <Toast />
     </>
