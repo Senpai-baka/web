@@ -6,7 +6,7 @@
 
 #t-inicio .pf-banner {
   position: relative;
-  height: 160px;
+  height: 104px;
   margin: 0 calc(var(--px,16px) * -1);
   overflow: hidden;
   border-radius: 0 0 22px 22px;
@@ -88,7 +88,7 @@
   display: flex;
   align-items: flex-end;
   gap: 4px;
-  margin-top: -56px;
+  margin-top: -46px;
 }
 #t-inicio .pf-ava {
   flex: none;
@@ -181,30 +181,34 @@
   letter-spacing: .06em;
 }
 
-#t-inicio .pf-boton {
+#t-inicio .pf-xp {
+  margin-top: 16px;
+}
+#t-inicio .pf-xp-t {
   display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  width: 100%;
-  height: 54px;
-  margin-top: 18px;
-  border: 0;
-  border-radius: 14px;
-  background: linear-gradient(180deg,#8d79e6,#6c58cc);
-  box-shadow: 0 1px 0 rgba(255,255,255,.22) inset, 0 8px 20px -8px rgba(108,88,204,.7);
-  color: #fff;
-  font: 800 18px/1 var(--font);
-  cursor: pointer;
-  transition: transform .12s ease, filter .15s ease;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
 }
-#t-inicio .pf-boton:active {
-  transform: scale(.98);
-  filter: brightness(.94);
+#t-inicio .pf-xp-t b {
+  font: 800 15px/1.2 var(--font);
+  color: var(--petal);
 }
-#t-inicio .pf-boton svg {
-  width: 22px;
-  height: 22px;
+#t-inicio .pf-xp-t span {
+  font: 700 13px/1.2 var(--font);
+  color: var(--mut);
+  font-variant-numeric: tabular-nums;
+}
+#t-inicio .pf-xp .xpb {
+  max-width: none;
+  height: 8px;
+  margin: 0;
+  border-radius: 99px;
+  background: rgba(255,255,255,.1);
+}
+#t-inicio .pf-xp .xpb div {
+  border-radius: 99px;
 }
 
 #t-inicio .pf-tabs {
@@ -274,63 +278,23 @@
 #t-inicio .pf-card[hidden] {
   display: none;
 }
-#t-inicio .pf-fila {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-#t-inicio .pf-card.pf-fila {
-  padding: 14px 14px 14px 18px;
-}
-#t-inicio .pf-et {
-  font: 700 18px/1.2 var(--font);
-  color: var(--petal);
-}
-#t-inicio .pf-valor {
-  display: inline-flex;
-  align-items: center;
-  height: 40px;
-  padding: 0 14px;
-  border-radius: 12px;
-  background: var(--pf-card-2);
-  color: var(--petal);
-  font: 800 16px/1 var(--font);
-  font-variant-numeric: tabular-nums;
-}
-#t-inicio .pf-card .bolsa {
-  align-self: auto;
+#t-inicio .pf-ava-fila .bolsa {
+  align-self: flex-end;
   gap: 8px;
   height: 40px;
-  margin: 0;
+  margin: 0 0 12px auto;
   padding: 0 14px;
   border: 0;
   border-radius: 12px;
-  background: var(--pf-card-2);
+  background: var(--pf-card);
+  box-shadow: inset 0 0 0 1px rgba(205,190,235,.08);
   color: var(--oro);
-  font: 800 18px/1 var(--font);
+  font: 800 17px/1 var(--font);
   font-variant-numeric: tabular-nums;
 }
-#t-inicio .pf-card .bolsa svg {
-  width: 22px;
-  height: 22px;
-}
-
-#t-inicio .pf-progreso {
-  padding: 14px 18px 18px;
-}
-#t-inicio .pf-progreso .pf-fila {
-  margin-bottom: 14px;
-}
-#t-inicio .pf-progreso .xpb {
-  max-width: none;
-  height: 8px;
-  margin: 0;
-  border-radius: 99px;
-  background: rgba(255,255,255,.1);
-}
-#t-inicio .pf-progreso .xpb div {
-  border-radius: 99px;
+#t-inicio .pf-ava-fila .bolsa svg {
+  width: 21px;
+  height: 21px;
 }
 
 #t-inicio .pf-stats {
