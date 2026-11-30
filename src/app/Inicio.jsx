@@ -9,6 +9,7 @@ import { jugar, tiempo } from '../core/acciones.js';
 import { estadoEventos } from '../core/eventos.js';
 import Svg from './Svg.jsx';
 import { Ava } from './Foto.jsx';
+import { API } from '../lib/api.js';
 import Decor from './Decor.jsx';
 
 const reducir = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -86,13 +87,40 @@ function Listas({ ir }) {
   );
 }
 
+function Banner({ v }) {
+  const [fallo, setFallo] = useState(false);
+  const [listo, setListo] = useState(false);
+  useEffect(() => {
+    setFallo(false);
+    setListo(false);
+  }, [v]);
+  const revisar = img => {
+    if (img && img.complete && img.naturalWidth) setListo(true);
+  };
+  return (
+    <div className="pf-banner">
+      {v && !fallo ? (
+        <img
+          ref={revisar}
+          className={listo ? 'listo' : undefined}
+          src={`${API}/api/banner?v=${v}`}
+          alt=""
+          decoding="async"
+          onLoad={() => setListo(true)}
+          onError={() => setFallo(true)}
+        />
+      ) : null}
+    </div>
+  );
+}
+
 const Perfil = memo(function Perfil({ me, meT, irListas }) {
   const [nota, setNota] = useState(null);
   const alternar = k => setNota(n => (n === k ? null : k));
   const pct = me.xpSig ? Math.min(100, me.xp / me.xpSig * 100) : 0;
   return (
     <section className="pf" aria-label="Tu perfil">
-      <div className="pf-banner" />
+      <Banner v={me.banner} />
       <div className="pf-in">
         <div className="pf-izq">
           <div className="pf-ava" id="hero-ava">

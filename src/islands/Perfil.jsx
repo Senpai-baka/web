@@ -6,6 +6,7 @@ import PerfilTop, { Salir } from './PerfilTop.jsx';
 import PerfilHistorial from './PerfilHistorial.jsx';
 import PerfilOwner from './PerfilOwner.jsx';
 import FotoPerfil from './FotoPerfil.jsx';
+import BannerPerfil from './BannerPerfil.jsx';
 import { Tira } from './fichaUi.jsx';
 import { perfilSeccion, aviso } from '../bridge/acciones.js';
 import { api } from '../lib/api.js';
@@ -181,6 +182,7 @@ function PerfilFicha({ d, base }) {
       <Mascota d={d} />
       <Coleccion d={d} />
       <Avisos />
+      <BannerPerfil />
       <FotoPerfil />
       <Salir />
     </>

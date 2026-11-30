@@ -84,7 +84,7 @@ export default function App() {
     <>
       <div id="petalas" aria-hidden="true" />
       <main id="app" className={panel ? 'con-nav' : undefined}>
-        <Cabecera panel={panel} />
+        <Cabecera panel={panel} fino={panel && tab === 'inicio'} />
         <Login visible={vista === 'login'} />
         {vista === 'mantenimiento' && <Mantenimiento />}
         <section id="v-panel" hidden={!panel}>
