@@ -930,3 +930,111 @@
     transition: none;
   }
 }
+
+#t-inicio .act {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  overflow: hidden;
+  background: rgba(14,10,20,.55);
+  animation: act-entra .22s ease-out both;
+}
+#t-inicio .act-esc {
+  --esc: .86;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 132px;
+  height: 132px;
+  margin: -66px 0 0 -66px;
+  transform: scale(var(--esc));
+}
+#t-inicio .zona .act-esc {
+  --esc: .6;
+}
+@keyframes act-entra {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes act-llena {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes act-punto {
+  0%,100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: .35;
+  }
+}
+#t-inicio .rec.actuando {
+  --est: var(--z);
+  box-shadow: inset 0 0 0 1.5px var(--z),0 10px 28px rgba(0,0,0,.18),0 0 28px color-mix(in srgb,var(--z) 28%,transparent);
+}
+#t-inicio .zona.actuando {
+  box-shadow: inset 0 0 0 1.5px var(--z),0 8px 22px rgba(0,0,0,.12),0 0 24px color-mix(in srgb,var(--z) 26%,transparent);
+}
+#t-inicio .rec.actuando .rec-aro,
+#t-inicio .zona.actuando .arte .aro {
+  visibility: hidden;
+}
+#t-inicio .rec.actuando .rec-tiempo b {
+  font-size: 15px;
+  line-height: 1.25;
+  letter-spacing: -.01em;
+  white-space: normal;
+  color: var(--petal);
+}
+#t-inicio .rec.actuando .rec-est i {
+  animation: act-punto .9s ease-in-out infinite;
+}
+#t-inicio .rec.actuando .rec-barra i {
+  width: 100%;
+  background: var(--z);
+  transform-origin: left;
+  transition: none;
+  animation: act-llena 1.6s linear both;
+}
+#t-inicio .actuando .accion {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: color-mix(in srgb,var(--z) 16%,rgba(16,13,23,.8));
+  border-color: color-mix(in srgb,var(--z) 60%,transparent);
+  color: var(--petal);
+  box-shadow: none;
+  cursor: pointer;
+}
+#t-inicio .actuando .accion::after {
+  display: none;
+}
+#t-inicio .actuando .accion::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  transform-origin: left;
+  background: color-mix(in srgb,var(--z) 58%,transparent);
+  animation: act-llena 1.6s linear both;
+}
+#t-inicio .zona.actuando .est i {
+  animation: act-punto .9s ease-in-out infinite;
+}
+@media (max-width:370px) {
+  #t-inicio .rec .act-esc {
+    --esc: .56;
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  #t-inicio .act,
+  #t-inicio .actuando .accion::before,
+  #t-inicio .rec.actuando .rec-barra i {
+    animation-duration: .3s;
+  }
+}
