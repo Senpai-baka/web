@@ -856,25 +856,6 @@
   margin: 0;
 }
 
-.fc .fc-quien h1.pag.neon {
-  color: #fff;
-  animation: fc-neon 2.6s ease-in-out infinite;
-}
-@keyframes fc-neon {
-  0%,100% {
-    text-shadow: 0 0 4px rgba(215,181,255,.55),0 0 10px rgba(176,139,255,.35),0 0 18px rgba(176,139,255,.2);
-  }
-  50% {
-    text-shadow: 0 0 6px rgba(255,255,255,.85),0 0 16px rgba(215,181,255,.8),0 0 32px rgba(176,139,255,.65),0 0 48px rgba(176,139,255,.35);
-  }
-}
-@media (prefers-reduced-motion:reduce) {
-  .fc .fc-quien h1.pag.neon {
-    animation: none;
-    text-shadow: 0 0 8px rgba(215,181,255,.6),0 0 18px rgba(176,139,255,.35);
-  }
-}
-
 .aj .aj-nombre {
   display: grid;
   gap: 12px;
