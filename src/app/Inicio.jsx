@@ -1,6 +1,6 @@
 import React, { memo, useEffect, useRef, useState } from 'react';
 import { fmt, dur } from '../lib/format.js';
-import { ACC, ICONOS, ICONO_EXTRA, IC_STAT } from '../core/datos.js';
+import { ACC, ICONOS, ICONO_EXTRA } from '../core/datos.js';
 import { e, useEstado } from '../core/estado.js';
 import { useDeAhora } from '../core/reloj.js';
 import { useMe } from '../bridge/store.js';
@@ -56,6 +56,11 @@ function Monedas({ valor }) {
   );
 }
 
+function RestaClima({ fin }) {
+  const texto = useDeAhora(ahora => dur((fin - ahora) / 1000));
+  return <b id="cc-resta">{texto}</b>;
+}
+
 const RAYO = (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
     <path d="M13 3 L5 13.5 H11 L10 21 L19 10 H13 Z" />
@@ -81,7 +86,9 @@ function Listas({ ir }) {
   );
 }
 
-const Perfil = memo(function Perfil({ me, irListas }) {
+const Perfil = memo(function Perfil({ me, meT, irListas }) {
+  const [nota, setNota] = useState(null);
+  const alternar = k => setNota(n => (n === k ? null : k));
   const pct = me.xpSig ? Math.min(100, me.xp / me.xpSig * 100) : 0;
   return (
     <section className="pf" aria-label="Tu perfil">
@@ -108,29 +115,32 @@ const Perfil = memo(function Perfil({ me, irListas }) {
             </div>
           </div>
           <div className="pf-cuads">
-            {me.clima && <span className="pf-cuad" title={me.clima.nombre}>{me.clima.emoji}</span>}
-            {me.clase && <span className="pf-cuad" title={me.clase.nombre}>{me.clase.emoji}</span>}
+            {me.clima && <button className={'pf-cuad' + (nota === 'clima' ? ' on' : '')} type="button" title={me.clima.nombre} aria-label={'Clima: ' + me.clima.nombre} aria-expanded={nota === 'clima'} onClick={() => alternar('clima')}>{me.clima.emoji}</button>}
+            {me.clase && <button className={'pf-cuad' + (nota === 'clase' ? ' on' : '')} type="button" title={me.clase.nombre} aria-label={'Clase: ' + me.clase.nombre} aria-expanded={nota === 'clase'} onClick={() => alternar('clase')}>{me.clase.emoji}</button>}
             <Listas ir={irListas} />
           </div>
         </div>
       </div>
+      {nota === 'clima' && me.clima && (
+        <div className="pf-nota" role="status">
+          <span className="em" aria-hidden="true">{me.clima.emoji}</span>
+          <div>
+            <strong>{me.clima.nombre + (me.clima.raro ? ' · raro' : '')}</strong>
+            <p className="mut peq">{me.clima.desc}</p>
+            <p className="peq">Cambia en <RestaClima fin={meT + me.clima.faltaS * 1000} />, luego {me.clima.siguiente.emoji + ' ' + me.clima.siguiente.nombre}</p>
+          </div>
+        </div>
+      )}
+      {nota === 'clase' && me.clase && (
+        <div className="pf-nota" role="status">
+          <span className="em" aria-hidden="true">{me.clase.emoji}</span>
+          <div>
+            <strong>{me.clase.nombre}</strong>
+            <p className="mut peq">Tu clase actual{me.prestigio ? ' · Prestigio ' + me.prestigio : ''}</p>
+          </div>
+        </div>
+      )}
     </section>
-  );
-});
-
-const Atributos = memo(function Atributos({ me }) {
-  const s = me.stats;
-  if (!s) return null;
-  const chip = (k, n) => <div className="pf-stat" title={n}><Svg html={IC_STAT[k]} /><b>{s[k]}</b><span>{n}</span></div>;
-  return (
-    <>
-      <div className="grupo"><h2>Atributos</h2></div>
-      <section className="pf-card pf-stats" id="hud">
-        {chip('fuerza', 'Fuerza')}
-        {chip('vigor', 'Vigor')}
-        {chip('suerte', 'Suerte')}
-      </section>
-    </>
   );
 });
 
@@ -171,25 +181,6 @@ function EventoX2({ me, meT }) {
     </div>
   );
 }
-
-function RestaClima({ fin }) {
-  const texto = useDeAhora(ahora => dur((fin - ahora) / 1000));
-  return <b id="cc-resta">{texto}</b>;
-}
-
-const Clima = memo(function Clima({ me, meT }) {
-  const c = me.clima;
-  return (
-    <div className="pf-card clima" id="clima-card">
-      <span className="em" id="cc-em" aria-hidden="true">{c ? c.emoji : ''}</span>
-      <div>
-        <strong id="cc-nom">{c ? c.nombre + (c.raro ? ' · raro' : '') : ''}</strong>
-        <p className="mut peq" id="cc-desc">{c ? c.desc : ''}</p>
-        <p className="peq">Cambia en {c ? <RestaClima fin={meT + c.faltaS * 1000} /> : <b id="cc-resta" />}, luego <span id="cc-sig">{c ? c.siguiente.emoji + ' ' + c.siguiente.nombre : ''}</span></p>
-      </div>
-    </div>
-  );
-});
 
 function Aro({ k, icono, prog, tot, rest, lista }) {
   return (
@@ -361,14 +352,12 @@ export default function Inicio() {
 
   return (
     <>
-      <Perfil me={me} irListas={irListas} />
+      <Perfil me={me} meT={meT} irListas={irListas} />
       <Pestanas valor={pestana} cambiar={cambiar} />
       <div className={'pf-cuerpo' + (anima ? ' anima' : '')} key={pestana} role="tabpanel">
         {pestana === 'principal' ? (
           <>
             <EventoX2 me={me} meT={meT} />
-            <Atributos me={me} />
-            <Clima me={me} meT={meT} />
             <div className="grupo"><h2>Recolectar</h2><span className="mut peq">Cada actividad tiene su espera</span></div>
             <div className="rejilla" id="rejilla">{visibles.map(tarjeta)}</div>
             <div className="grupo"><h2>Recompensas</h2><span className="mut peq">Una vez cada cierto tiempo</span></div>
