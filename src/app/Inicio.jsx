@@ -1,6 +1,6 @@
 import React, { memo, useEffect, useRef, useState } from 'react';
 import { fmt, dur } from '../lib/format.js';
-import { ACC, ICONOS, ICONO_EXTRA, IC_STAT, escena } from '../core/datos.js';
+import { ACC, ICONOS, ICONO_EXTRA, IC_STAT } from '../core/datos.js';
 import { e, useEstado } from '../core/estado.js';
 import { useDeAhora } from '../core/reloj.js';
 import { useMe } from '../bridge/store.js';
@@ -11,7 +11,6 @@ import Svg from './Svg.jsx';
 import { Ava } from './Foto.jsx';
 import Decor from './Decor.jsx';
 
-const ESCENA = escena('h');
 const reducir = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 export function restaMin(s) {
@@ -83,12 +82,10 @@ function Listas({ ir }) {
 }
 
 const Perfil = memo(function Perfil({ me, irListas }) {
-  const lluvia = me.clima && /lluv|torment/i.test(me.clima.nombre);
   const pct = me.xpSig ? Math.min(100, me.xp / me.xpSig * 100) : 0;
   return (
     <section className="pf" aria-label="Tu perfil">
-      <div className="escena" id="esc-hero"><Svg html={ESCENA} /></div>
-      <div className="lluvia" id="lluvia" hidden={!lluvia} />
+      <div className="pf-banner" />
       <div className="pf-in">
         <div className="pf-izq">
           <div className="pf-ava" id="hero-ava">
