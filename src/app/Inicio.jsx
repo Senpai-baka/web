@@ -57,47 +57,100 @@ function Monedas({ valor }) {
   );
 }
 
-const Hero = memo(function Hero({ me }) {
-  const lluvia = me.clima && /lluv|torment/i.test(me.clima.nombre);
+const RAYO = (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M13 3 L5 13.5 H11 L10 21 L19 10 H13 Z" />
+  </svg>
+);
+const LAPIZ = (
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M3 17.25V21h3.75L17.8 9.94l-3.75-3.75L3 17.25Zm17.7-10.2a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83Z" />
+  </svg>
+);
+
+function contarListas(ahora) {
+  let n = 0;
+  for (const k in ACC) {
+    if (e.tot[k] === undefined) continue;
+    if (Math.ceil((e.fin[k] - ahora) / 1000) <= 0) n++;
+  }
+  return n + estadoEventos(ahora).listas;
+}
+
+function Listas({ ir }) {
+  const n = useDeAhora(contarListas);
+  const texto = n === 0 ? 'Nada listo todavía' : n === 1 ? '1 actividad lista' : n + ' actividades listas';
   return (
-    <section className="hero" aria-label="Tu resumen">
-      <div className="escena" id="esc-hero"><Svg html={ESCENA} /></div>
-      <div className="lluvia" id="lluvia" hidden={!lluvia} />
-      <div className="hero-in">
-        <div id="hero-ava"><Ava me={me} t={84} nv /></div>
-        <div className="quien">
-          <h1 id="alias">{me.alias}</h1>
-          <span className="peq mut" id="nivel">Nivel {me.nivel}</span>
-          <div className="xpb"><div id="xpbar" style={{ width: Math.min(100, me.xp / me.xpSig * 100) + '%' }} /></div>
-          <span className="peq mut" id="xp">{fmt(me.xp)} / {fmt(me.xpSig)} XP</span>
-        </div>
-        <Monedas valor={me.monedas} />
+    <button className={'pf-listas' + (n ? ' hay' : '')} type="button" title={texto} aria-label={texto} onClick={ir}>
+      {RAYO}
+      <span>Listas</span>
+      {n > 0 && <b>{n}</b>}
+    </button>
+  );
+}
+
+const Perfil = memo(function Perfil({ me, irListas }) {
+  const lluvia = me.clima && /lluv|torment/i.test(me.clima.nombre);
+  const estado = [me.clima && me.clima.emoji, me.clase && me.clase.emoji].filter(Boolean);
+  return (
+    <section className="pf" aria-label="Tu perfil">
+      <div className="pf-banner">
+        <div className="escena" id="esc-hero"><Svg html={ESCENA} /></div>
+        <div className="lluvia" id="lluvia" hidden={!lluvia} />
+        <Listas ir={irListas} />
       </div>
+      <div className="pf-ava-fila">
+        <div className="pf-ava" id="hero-ava"><Ava me={me} t={96} nv /></div>
+        {estado.length > 0 && (
+          <div className="pf-burbuja" title={me.clima ? me.clima.nombre : undefined} aria-hidden="true">
+            {estado.map((x, i) => <span key={i}>{x}</span>)}
+          </div>
+        )}
+      </div>
+      <h1 className="pf-nombre" id="alias">{me.alias}</h1>
+      <div className="pf-sub">
+        <span id="nivel">Nivel {me.nivel}</span>
+        {me.clase && <><i className="pf-punto" aria-hidden="true" /><span>{me.clase.nombre}</span></>}
+        {me.prestigio ? <span className="pf-pill oro" title="Prestigio">{'★'.repeat(Math.min(me.prestigio, 10))}</span> : null}
+        {me.energia && <span className="pf-pill" title="Energía">{RAYO}{me.energia.n}/{me.energia.max}</span>}
+      </div>
+      <button className="pf-boton" type="button" onClick={() => abrir('ficha')}>{LAPIZ}Ver perfil</button>
     </section>
   );
 });
 
-const Hud = memo(function Hud({ me }) {
-  const s = me.stats;
-  if (!s) return <div className="hud vidrio" id="hud" hidden />;
-  const chip = (k, n) => <div className="chip-s" title={n}><Svg html={IC_STAT[k]} /><b>{s[k]}</b><span>{n}</span></div>;
+const Cartera = memo(function Cartera({ me }) {
+  const pct = me.xpSig ? Math.min(100, me.xp / me.xpSig * 100) : 0;
   return (
-    <div className="hud vidrio" id="hud">
-      {me.clase && <div className="clase-b"><span>{me.clase.emoji}</span>{me.clase.nombre}</div>}
-      {chip('fuerza', 'Fuerza')}
-      {chip('vigor', 'Vigor')}
-      {chip('suerte', 'Suerte')}
-      {me.prestigio ? <span className="estrella" title="Prestigio">{'★'.repeat(Math.min(me.prestigio, 10))}</span> : null}
-      {me.energia && (
-        <div className="en">
-          <span className="pips">
-            {Array.from({ length: me.energia.n }, (_, i) => <i key={'o' + i} className="pip on" />)}
-            {Array.from({ length: Math.max(0, me.energia.max - me.energia.n) }, (_, i) => <i key={'f' + i} className="pip" />)}
-          </span>
-          <span className="mut peq">Energía</span>
+    <>
+      <section className="pf-card pf-fila">
+        <span className="pf-et">Monedas</span>
+        <Monedas valor={me.monedas} />
+      </section>
+      <section className="pf-card pf-progreso">
+        <div className="pf-fila">
+          <span className="pf-et">Nivel {me.nivel}</span>
+          <span className="pf-valor" id="xp">{fmt(me.xp)} / {fmt(me.xpSig)} XP</span>
         </div>
-      )}
-    </div>
+        <div className="xpb"><div id="xpbar" style={{ width: pct + '%' }} /></div>
+      </section>
+    </>
+  );
+});
+
+const Atributos = memo(function Atributos({ me }) {
+  const s = me.stats;
+  if (!s) return null;
+  const chip = (k, n) => <div className="pf-stat" title={n}><Svg html={IC_STAT[k]} /><b>{s[k]}</b><span>{n}</span></div>;
+  return (
+    <>
+      <div className="grupo"><h2>Atributos</h2></div>
+      <section className="pf-card pf-stats" id="hud">
+        {chip('fuerza', 'Fuerza')}
+        {chip('vigor', 'Vigor')}
+        {chip('suerte', 'Suerte')}
+      </section>
+    </>
   );
 });
 
@@ -125,7 +178,7 @@ function EventoX2({ me, meT }) {
   const resta = useDeAhora(ahora => (vence > ahora ? restaMin((vence - ahora) / 1000) : ''));
   const grupos = ev && Array.isArray(ev.grupos) ? ev.grupos : [];
   return (
-    <div className="evento-x2 vidrio" id="evento-x2" hidden={!resta}>
+    <div className="pf-card evento-x2" id="evento-x2" hidden={!resta}>
       <div>
         <strong>{ev && ev.emoji ? ev.emoji : '🎉'} {ev && ev.nombre ? ev.nombre : 'Evento'} <span id="ev-mult">x{ev ? ev.mult : 2}</span> acaba en <span id="ev-resta">{resta}</span></strong>
         <p className="mut peq">{TEXTO_EVENTO[ev && ev.tipo] || TEXTO_EVENTO.doble}</p>
@@ -144,38 +197,15 @@ function RestaClima({ fin }) {
   return <b id="cc-resta">{texto}</b>;
 }
 
-function contarListas(ahora) {
-  let n = 0;
-  for (const k in ACC) {
-    if (e.tot[k] === undefined) continue;
-    if (Math.ceil((e.fin[k] - ahora) / 1000) <= 0) n++;
-  }
-  return n + estadoEventos(ahora).listas;
-}
-
-function Listas() {
-  const n = useDeAhora(contarListas);
-  return (
-    <div className={'vidrio listas-t' + (n ? ' hay' : '')}>
-      <b>{n}</b>
-      <span>{n === 0 ? 'Nada listo todavía' : n === 1 ? 'Lista ahora' : 'Listas ahora'}</span>
-      <i>{n === 0 ? 'Vuelve cuando termine una espera' : 'Actividades disponibles'}</i>
-    </div>
-  );
-}
-
 const Clima = memo(function Clima({ me, meT }) {
   const c = me.clima;
   return (
-    <div className="resumen">
-      <Listas />
-      <div className="clima vidrio" id="clima-card">
-        <span className="em" id="cc-em" aria-hidden="true">{c ? c.emoji : ''}</span>
-        <div>
-          <strong id="cc-nom">{c ? c.nombre + (c.raro ? ' · raro' : '') : ''}</strong>
-          <p className="mut peq" id="cc-desc">{c ? c.desc : ''}</p>
-          <p className="peq">Cambia en {c ? <RestaClima fin={meT + c.faltaS * 1000} /> : <b id="cc-resta" />}, luego <span id="cc-sig">{c ? c.siguiente.emoji + ' ' + c.siguiente.nombre : ''}</span></p>
-        </div>
+    <div className="pf-card clima" id="clima-card">
+      <span className="em" id="cc-em" aria-hidden="true">{c ? c.emoji : ''}</span>
+      <div>
+        <strong id="cc-nom">{c ? c.nombre + (c.raro ? ' · raro' : '') : ''}</strong>
+        <p className="mut peq" id="cc-desc">{c ? c.desc : ''}</p>
+        <p className="peq">Cambia en {c ? <RestaClima fin={meT + c.faltaS * 1000} /> : <b id="cc-resta" />}, luego <span id="cc-sig">{c ? c.siguiente.emoji + ' ' + c.siguiente.nombre : ''}</span></p>
       </div>
     </div>
   );
@@ -289,12 +319,59 @@ const TileFijo = memo(function TileFijo({ x, ancha }) {
 
 const Tile = ({ x, ancha }) => (x.k === 'raid' || x.k === 'gacha' ? <TileVivo x={x} ancha={ancha} /> : <TileFijo x={x} ancha={ancha} />);
 
+const PESTANAS = [
+  ['principal', 'Principal'],
+  ['aventura', 'Aventura'],
+  ['comunidad', 'Comunidad']
+];
+const GRUPOS_PESTANA = {
+  aventura: [GRUPOS[0]],
+  comunidad: [GRUPOS[1], GRUPOS[2]]
+};
+let pestanaGuardada = 'principal';
+
+function Pestanas({ valor, cambiar }) {
+  return (
+    <div className="pf-tabs" role="tablist">
+      {PESTANAS.map(([k, n]) => (
+        <button key={k} type="button" role="tab" aria-selected={valor === k} onClick={() => cambiar(k)}>{n}</button>
+      ))}
+    </div>
+  );
+}
+
+function Grupos({ lista }) {
+  return lista.map((g, n) => (
+    <section key={g.id} aria-label={g.t}>
+      <div className={'grupo' + (n === 0 ? ' primero' : '')}><h2>{g.t}</h2><span className="mut peq">{g.s}</span></div>
+      <div className="eventos">
+        {g.items.map((x, i) => <Tile key={x.k} x={x} ancha={g.items.length % 2 === 1 && i === g.items.length - 1} />)}
+      </div>
+    </section>
+  ));
+}
+
 export default function Inicio() {
   const me = useMe();
   const meT = useEstado(s => s.meT);
   const tot = useEstado(s => s.tot);
+  const [pestana, setPestana] = useState(pestanaGuardada);
+  const [anima, setAnima] = useState(false);
 
   if (!me) return null;
+
+  const cambiar = k => {
+    pestanaGuardada = k;
+    setAnima(true);
+    setPestana(k);
+  };
+  const irListas = () => {
+    cambiar('principal');
+    setTimeout(() => {
+      const el = document.getElementById('rejilla');
+      if (el) el.scrollIntoView({ behavior: reducir ? 'auto' : 'smooth', block: 'start' });
+    }, 60);
+  };
 
   const visibles = Object.keys(ACC).filter(k => ACC[k].g === 'r' && tot[k] !== undefined);
   const recompensas = Object.keys(ACC).filter(k => ACC[k].g === 'c' && tot[k] !== undefined);
@@ -304,22 +381,24 @@ export default function Inicio() {
 
   return (
     <>
-      <Hero me={me} />
-      <Hud me={me} />
-      <Clima me={me} meT={meT} />
-      <EventoX2 me={me} meT={meT} />
-      <div className="grupo"><h2>Recolectar</h2><span className="mut peq">Cada actividad tiene su espera</span></div>
-      <div className="rejilla" id="rejilla">{visibles.map(tarjeta)}</div>
-      <div className="grupo"><h2>Recompensas</h2><span className="mut peq">Una vez cada cierto tiempo</span></div>
-      <div id="recompensas">{recompensas.map(tarjeta)}</div>
-      {GRUPOS.map(g => (
-        <section key={g.id} aria-label={g.t}>
-          <div className="grupo"><h2>{g.t}</h2><span className="mut peq">{g.s}</span></div>
-          <div className="eventos">
-            {g.items.map((x, i) => <Tile key={x.k} x={x} ancha={g.items.length % 2 === 1 && i === g.items.length - 1} />)}
-          </div>
-        </section>
-      ))}
+      <Perfil me={me} irListas={irListas} />
+      <Pestanas valor={pestana} cambiar={cambiar} />
+      <div className={'pf-cuerpo' + (anima ? ' anima' : '')} key={pestana} role="tabpanel">
+        {pestana === 'principal' ? (
+          <>
+            <Cartera me={me} />
+            <EventoX2 me={me} meT={meT} />
+            <Atributos me={me} />
+            <Clima me={me} meT={meT} />
+            <div className="grupo"><h2>Recolectar</h2><span className="mut peq">Cada actividad tiene su espera</span></div>
+            <div className="rejilla" id="rejilla">{visibles.map(tarjeta)}</div>
+            <div className="grupo"><h2>Recompensas</h2><span className="mut peq">Una vez cada cierto tiempo</span></div>
+            <div id="recompensas">{recompensas.map(tarjeta)}</div>
+          </>
+        ) : (
+          <Grupos lista={GRUPOS_PESTANA[pestana]} />
+        )}
+      </div>
     </>
   );
 }
