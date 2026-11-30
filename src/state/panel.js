@@ -3,7 +3,7 @@ import { api } from '../lib/api.js';
 import { sincronizar } from '../core/reloj.js';
 
 const SEL0 = {
-  perfilSel: 'ficha', invSel: 'equipo', tiendaSel: 'tienda', merPag: 1, subPag: 1, hogarSel: 'mascota', compPag: 1,
+  perfilSel: 'ficha', ajusteSel: '', ajusteVolver: 'inicio', invSel: 'equipo', tiendaSel: 'tienda', merPag: 1, subPag: 1, hogarSel: 'mascota', compPag: 1,
   ciudadSel: 'banco', jugQ: '', pagoQ: '', arenaQ: '', dadosQ: '', gachaSel: 'invocar', gachaPag: 1, ctQ: '', ctRareza: '', ctOrden: '', ctMias: '', topSel: 'coleccionistas', gtQ: '', gtRef: '', serQ: '', serRef: '', serModo: '', conRef: '', gtPm: 1, gtPs: 1, gtMia: 0, gtSuya: 0, clanQ: '', jugRef: '', jugVolver: 'rankings', clanRef: '', clanVolver: 'rankings',
 };
 const enc = encodeURIComponent;
@@ -14,6 +14,7 @@ export const errores = {};
 
 export const RUTAS = {
   ficha: () => ({ historial: '/api/historial', heroe: '/api/heroe', progreso: '/api/progreso', owner: '/api/owner' }[sel.perfilSel] || '/api/ficha'),
+  ajustes: () => '/api/salud',
   inventario: () => ({ equipo: '/api/equipo', heroe: '/api/heroe', forja: '/api/forja' }[sel.invSel] || '/api/inventario'),
   tienda: () => (sel.tiendaSel === 'mercado' ? '/api/mercado?pagina=' + sel.merPag : sel.tiendaSel === 'subastas' ? '/api/subastas?pagina=' + sel.subPag : '/api/' + sel.tiendaSel),
   hogar: () => (sel.hogarSel === 'companero' ? '/api/companero?pagina=' + sel.compPag : '/api/' + sel.hogarSel),
