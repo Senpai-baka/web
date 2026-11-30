@@ -30,6 +30,7 @@ export const NAV = [
 export const TABS = [
   'inicio',
   'ficha',
+  'ajustes',
   'inventario',
   'tienda',
   'hogar',
