@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { ajusteSeccion, ajusteIr, cerrarAjustes, cerrarSesion } from '../bridge/acciones.js';
 import FotoPerfil from './FotoPerfil.jsx';
+import NombrePerfil from './NombrePerfil.jsx';
 import BannerPerfil from './BannerPerfil.jsx';
 import AvisosPerfil from './AvisosPerfil.jsx';
 
@@ -15,6 +16,12 @@ const IC_FOTO = (
     <circle cx="12" cy="12" r="9" />
     <circle cx="12" cy="10" r="3" />
     <path d="M6.5 18 C8 15.5 10 15 12 15 S16 15.5 17.5 18" />
+  </>
+);
+const IC_NOMBRE = (
+  <>
+    <path d="M4 20 H8 L19 9 A2.1 2.1 0 0 0 16 6 L5 17 Z" />
+    <path d="M14.5 7.5 L17.5 10.5" />
   </>
 );
 const IC_BANNER = (
@@ -42,6 +49,7 @@ const GRUPOS = [
     t: 'Ajustes de la cuenta',
     items: [
       { k: 'foto', n: 'Foto de perfil', ic: IC_FOTO, q: 'foto perfil avatar imagen' },
+      { k: 'nombre', n: 'Nombre de usuario', ic: IC_NOMBRE, q: 'nombre usuario alias apodo cambiar' },
       { k: 'banner', n: 'Banner', ic: IC_BANNER, q: 'banner portada fondo imagen inicio' }
     ]
   },
@@ -59,8 +67,8 @@ const GRUPOS = [
   }
 ];
 
-const PAGINAS = { foto: FotoPerfil, banner: BannerPerfil, avisos: AvisosPerfil };
-const TITULOS = { foto: 'Foto de perfil', banner: 'Banner', avisos: 'Notificaciones' };
+const PAGINAS = { foto: FotoPerfil, nombre: NombrePerfil, banner: BannerPerfil, avisos: AvisosPerfil };
+const TITULOS = { foto: 'Foto de perfil', nombre: 'Nombre de usuario', banner: 'Banner', avisos: 'Notificaciones' };
 
 const norm = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 

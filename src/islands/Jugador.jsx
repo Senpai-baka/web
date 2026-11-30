@@ -25,6 +25,7 @@ export default function Jugador({ d }) {
         nivel={d.nivel}
         xp={d.xp}
         xpSig={d.xpSig}
+        anim={!!d.yo}
         rol={d.empleo ? `${d.empleo.emoji} ${d.empleo.nombre}` : ''}
         avatar={{ yo: !!d.yo, nombre: d.alias, foto: d.foto, fotoUrl: d.fotoUrl, ref: jugadorRef() }}
         sello={[[d.nivel ?? '—', 'Nivel'], [`${prestigio.n ?? 0}/${prestigio.max ?? 0}`, 'Prestigio'], [d.mazmorra ? 'Piso ' + d.mazmorra : '—', 'Mazmorra']]}
