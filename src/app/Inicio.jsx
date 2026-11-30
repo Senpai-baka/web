@@ -47,7 +47,7 @@ function Monedas({ valor }) {
     return () => { vivo = false; };
   }, [valor]);
   return (
-    <div className={'bolsa ' + fx.dir} key={fx.n} title="Monedas">
+    <div className={'pf-recurso bolsa ' + fx.dir} key={fx.n} title="Monedas">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
         <circle cx="12" cy="12" r="9" />
         <path d="M12 7 C15 9 15 13 12 17 C9 13 9 9 12 7Z" />
@@ -75,9 +75,8 @@ function Listas({ ir }) {
   const n = useDeAhora(contarListas);
   const texto = n === 0 ? 'Nada listo todavía' : n === 1 ? '1 actividad lista' : n + ' actividades listas';
   return (
-    <button className={'pf-listas' + (n ? ' hay' : '')} type="button" title={texto} aria-label={texto} onClick={ir}>
+    <button className={'pf-cuad pf-listas' + (n ? ' hay' : '')} type="button" title={texto} aria-label={texto} onClick={ir}>
       {RAYO}
-      <span>Listas</span>
       {n > 0 && <b>{n}</b>}
     </button>
   );
@@ -85,36 +84,38 @@ function Listas({ ir }) {
 
 const Perfil = memo(function Perfil({ me, irListas }) {
   const lluvia = me.clima && /lluv|torment/i.test(me.clima.nombre);
-  const estado = [me.clima && me.clima.emoji, me.clase && me.clase.emoji].filter(Boolean);
   const pct = me.xpSig ? Math.min(100, me.xp / me.xpSig * 100) : 0;
   return (
     <section className="pf" aria-label="Tu perfil">
-      <div className="pf-banner">
-        <div className="escena" id="esc-hero"><Svg html={ESCENA} /></div>
-        <div className="lluvia" id="lluvia" hidden={!lluvia} />
-        <Listas ir={irListas} />
-      </div>
-      <div className="pf-ava-fila">
-        <div className="pf-ava" id="hero-ava"><Ava me={me} t={96} nv /></div>
-        {estado.length > 0 && (
-          <div className="pf-burbuja" title={me.clima ? me.clima.nombre : undefined} aria-hidden="true">
-            {estado.map((x, i) => <span key={i}>{x}</span>)}
+      <div className="escena" id="esc-hero"><Svg html={ESCENA} /></div>
+      <div className="lluvia" id="lluvia" hidden={!lluvia} />
+      <div className="pf-in">
+        <div className="pf-izq">
+          <div className="pf-ava" id="hero-ava">
+            <Ava me={me} t={96} />
+            {me.prestigio ? <span className="pf-corona" title="Prestigio">★<b>{me.prestigio}</b></span> : null}
           </div>
-        )}
-        <Monedas valor={me.monedas} />
-      </div>
-      <h1 className="pf-nombre" id="alias">{me.alias}</h1>
-      <div className="pf-sub">
-        {me.clase && <span id="nivel">{me.clase.nombre}</span>}
-        {me.prestigio ? <span className="pf-pill oro" title="Prestigio">{'★'.repeat(Math.min(me.prestigio, 10))}</span> : null}
-        {me.energia && <span className="pf-pill" title="Energía">{RAYO}{me.energia.n}/{me.energia.max}</span>}
-      </div>
-      <div className="pf-xp">
-        <div className="pf-xp-t">
-          <b>Nivel {me.nivel}</b>
-          <span id="xp">{fmt(me.xp)} / {fmt(me.xpSig)} XP</span>
+          <h1 className="pf-nombre" id="alias">{me.alias}</h1>
+          {me.clase && <span className="pf-clase" id="nivel">{me.clase.nombre}</span>}
         </div>
-        <div className="xpb"><div id="xpbar" style={{ width: pct + '%' }} /></div>
+        <div className="pf-der">
+          <div className="pf-recursos">
+            <Monedas valor={me.monedas} />
+            {me.energia && <div className="pf-recurso" title="Energía">{RAYO}<span>{me.energia.n}/{me.energia.max}</span></div>}
+          </div>
+          <div className="pf-xp">
+            <b className="pf-nv" title="Nivel">{me.nivel}</b>
+            <div className="pf-xp-c">
+              <span className="pf-xp-t" id="xp">EXP {fmt(me.xp)} / {fmt(me.xpSig)}</span>
+              <div className="xpb"><div id="xpbar" style={{ width: pct + '%' }} /></div>
+            </div>
+          </div>
+          <div className="pf-cuads">
+            {me.clima && <span className="pf-cuad" title={me.clima.nombre}>{me.clima.emoji}</span>}
+            {me.clase && <span className="pf-cuad" title={me.clase.nombre}>{me.clase.emoji}</span>}
+            <Listas ir={irListas} />
+          </div>
+        </div>
       </div>
     </section>
   );
