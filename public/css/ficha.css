@@ -686,3 +686,172 @@
     animation: none;
   }
 }
+
+.aj {
+  padding-bottom: var(--e4);
+}
+.aj .aj-cab {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 64px;
+  padding-top: env(safe-area-inset-top);
+}
+.aj .aj-cab h1 {
+  font: 800 24px/1.1 var(--serif);
+  color: var(--petal);
+}
+.aj .aj-x {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-left: -10px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--petal);
+  cursor: pointer;
+  transition: background .15s;
+}
+.aj .aj-x:active {
+  background: rgba(215,181,255,.12);
+}
+.aj .aj-x:focus-visible {
+  outline: 2px solid var(--sakura);
+  outline-offset: 2px;
+}
+.aj .aj-x svg {
+  width: 24px;
+  height: 24px;
+}
+.aj .aj-bus {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 50px;
+  margin: 8px 0 4px;
+  padding: 0 14px;
+  border: 1px solid var(--linea);
+  border-radius: 14px;
+  background: rgba(13,10,21,.6);
+  color: var(--mut);
+  transition: border-color .18s,box-shadow .18s;
+}
+.aj .aj-bus:focus-within {
+  border-color: rgba(215,181,255,.5);
+  box-shadow: var(--foco);
+}
+.aj .aj-bus svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+.aj .aj-bus input {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: var(--txt);
+  font: 600 16px/1.2 var(--font);
+  -webkit-appearance: none;
+  appearance: none;
+}
+.aj .aj-bus input,
+.aj .aj-bus input::placeholder {
+  letter-spacing: 0;
+  text-transform: none;
+}
+.aj .aj-bus input::placeholder {
+  color: var(--mut);
+  opacity: 1;
+}
+.aj .aj-grupo {
+  margin-top: var(--e4);
+}
+.aj .aj-gt {
+  margin: 0 0 10px 2px;
+  font: 700 14px/1.2 var(--font);
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--mut);
+}
+.aj .aj-lista {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  list-style: none;
+  border: 1px solid var(--linea);
+  border-radius: 18px;
+  background: linear-gradient(145deg,rgba(42,31,61,.7),rgba(19,14,29,.85));
+  box-shadow: var(--resalte);
+}
+.aj .aj-fila {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  min-height: 62px;
+  padding: 0 16px;
+  border: 0;
+  background: none;
+  color: var(--txt);
+  font: 600 16px/1.2 var(--font);
+  text-align: left;
+  cursor: pointer;
+  transition: background .15s;
+}
+.aj .aj-fila:active {
+  background: rgba(215,181,255,.08);
+}
+.aj .aj-fila:focus-visible {
+  outline: 2px solid var(--sakura);
+  outline-offset: -2px;
+}
+.aj .aj-fila span {
+  flex: 1;
+  min-width: 0;
+}
+.aj .aj-fila .ic {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  color: var(--lav);
+}
+.aj .aj-fila .ch {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  color: var(--mut);
+}
+.aj .aj-lista li + li .aj-fila::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 58px;
+  right: 0;
+  height: 1px;
+  background: var(--linea);
+}
+.aj .aj-fila.peligro,
+.aj .aj-fila.peligro .ic {
+  color: var(--mal);
+}
+.aj .aj-vacio {
+  margin: 36px 0;
+  text-align: center;
+  color: var(--mut);
+}
+.aj .aj-pag {
+  display: grid;
+  gap: 12px;
+  margin-top: 8px;
+}
+.aj .aj-pag p {
+  margin: 0;
+}
