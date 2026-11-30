@@ -194,20 +194,47 @@ const Tarjeta = memo(function Tarjeta({ k, a, tot, mult, ancha }) {
       {lista ? a.n : 'En espera'}
     </button>
   );
-  if (a.g === 'c') {
-    return (
-      <div className={'ticket' + (lista ? '' : ' espera')} id={'c-' + k} style={{ '--z': a.z }}>
-        <div className="fondo-t"><Decor k={k} /></div>
-        {aro}
-        <div className="tx"><h3>{a.t}</h3>{est}<Mult k={k} mult={mult} /><p className="mut peq">{a.d}</p></div>
-        {boton}
-      </div>
-    );
-  }
   return (
     <div className={'zona' + (lista ? '' : ' espera') + (ancha ? ' ancha' : '')} id={'c-' + k} style={{ '--z': a.z }}>
       <div className="arte"><Decor k={k} /><span className="zn">{a.l}</span>{aro}</div>
       <div className="zc">{est}<Mult k={k} mult={mult} />{boton}</div>
+    </div>
+  );
+});
+
+const Recompensa = memo(function Recompensa({ k, a, tot, mult }) {
+  const fin = useEstado(s => s.fin[k]);
+  const rest = useDeAhora(ahora => Math.max(0, Math.ceil((fin - ahora) / 1000)));
+  const lista = rest === 0;
+  const frac = lista ? 0 : Math.min(1, rest / tot);
+  const pct = Math.round((1 - frac) * 100);
+  return (
+    <div className={'rec ' + (lista ? 'lista' : 'espera')} id={'c-' + k} style={{ '--z': a.z }}>
+      <div className="rec-fondo"><Decor k={k} /></div>
+      <div className="rec-cab">
+        <div className="rec-aro">
+          <svg viewBox="0 0 64 64" aria-hidden="true">
+            <circle className="pista" cx="32" cy="32" r="29" />
+            <circle className="prog" id={'r-' + k} cx="32" cy="32" r="29" style={{ strokeDashoffset: Math.round(182 * frac) }} />
+          </svg>
+          <Svg html={ICONOS[a.ic]} />
+        </div>
+        <div className="rec-tit">
+          <div className="rec-nom"><h3>{a.t}</h3><Mult k={k} mult={mult} /></div>
+          <p>{a.d}</p>
+        </div>
+        <span className="rec-est"><i />{lista ? 'Lista' : 'En espera'}</span>
+      </div>
+      <div className="rec-pie">
+        <div className="rec-tiempo">
+          <b id={'t-' + k}>{lista ? 'Listo' : tiempo(rest)}</b>
+          <span>{lista ? 'Disponible ahora' : 'para volver a estar lista'}</span>
+        </div>
+        <button className="accion" type="button" data-a={k} aria-disabled={String(!lista)} onClick={() => jugar(k)}>
+          {a.n}
+        </button>
+      </div>
+      <div className="rec-barra" aria-hidden="true"><i style={{ width: pct + '%' }} /></div>
     </div>
   );
 });
@@ -332,6 +359,7 @@ export default function Inicio() {
   const ultima = visibles.length % 2 ? visibles[visibles.length - 1] : null;
   const mult = me.clima ? me.clima.mult : {};
   const tarjeta = k => <Tarjeta key={k} k={k} a={ACC[k]} tot={tot[k]} mult={mult} ancha={k === ultima} />;
+  const recompensa = k => <Recompensa key={k} k={k} a={ACC[k]} tot={tot[k]} mult={mult} />;
 
   return (
     <>
@@ -344,7 +372,7 @@ export default function Inicio() {
             <div className="grupo"><h2>Recolectar</h2><span className="mut peq">Cada actividad tiene su espera</span></div>
             <div className="rejilla" id="rejilla">{visibles.map(tarjeta)}</div>
             <div className="grupo"><h2>Recompensas</h2><span className="mut peq">Una vez cada cierto tiempo</span></div>
-            <div id="recompensas">{recompensas.map(tarjeta)}</div>
+            <div id="recompensas">{recompensas.map(recompensa)}</div>
           </>
         ) : (
           <Grupos lista={GRUPOS_PESTANA[pestana]} />
