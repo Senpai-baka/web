@@ -2,7 +2,7 @@ import { sel, vista, fijar, notificar } from '../state/panel.js';
 import { e } from '../core/estado.js';
 import { publicar as publicarAccion } from '../core/acciones.js';
 import { aviso as avisoToast } from '../core/avisos.js';
-import { abrir, irPerfil, verJugador as verJugadorAjeno, volverDeJugador, verClan as verClanAjeno, volverDeClan } from '../core/navegar.js';
+import { abrir, irPerfil, cerrarAjustes as cerrarAjustesNav, verJugador as verJugadorAjeno, volverDeJugador, verClan as verClanAjeno, volverDeClan } from '../core/navegar.js';
 import { salir } from '../core/sesion.js';
 import { vigilarGacha } from '../core/eventos.js';
 
@@ -66,6 +66,14 @@ export const hogarIr = s => en(['mascota', 'invocacion', 'companero', 'granja'],
 export const companeroPagina = dir => fijar('hogar', { compPag: mas(sel.compPag, dir) });
 
 export const perfilSeccion = () => vista('ficha').perfilSel;
+
+export const ajusteSeccion = () => sel.ajusteSel;
+export const ajusteIr = s => {
+  sel.ajusteSel = s;
+  window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  notificar('ajustes');
+};
+export const cerrarAjustes = () => cerrarAjustesNav();
 
 export const tratoEstado = () => ({ q: vista('gacha').gtQ, mia: sel.gtMia, suya: sel.gtSuya });
 export const tratoElegir = ref => fijar('gacha', { gtRef: ref, gtPm: 1, gtPs: 1, gtMia: 0, gtSuya: 0 });
