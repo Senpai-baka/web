@@ -62,12 +62,6 @@ const RAYO = (
     <path d="M13 3 L5 13.5 H11 L10 21 L19 10 H13 Z" />
   </svg>
 );
-const LAPIZ = (
-  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-    <path d="M3 17.25V21h3.75L17.8 9.94l-3.75-3.75L3 17.25Zm17.7-10.2a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83Z" />
-  </svg>
-);
-
 function contarListas(ahora) {
   let n = 0;
   for (const k in ACC) {
@@ -92,6 +86,7 @@ function Listas({ ir }) {
 const Perfil = memo(function Perfil({ me, irListas }) {
   const lluvia = me.clima && /lluv|torment/i.test(me.clima.nombre);
   const estado = [me.clima && me.clima.emoji, me.clase && me.clase.emoji].filter(Boolean);
+  const pct = me.xpSig ? Math.min(100, me.xp / me.xpSig * 100) : 0;
   return (
     <section className="pf" aria-label="Tu perfil">
       <div className="pf-banner">
@@ -106,35 +101,22 @@ const Perfil = memo(function Perfil({ me, irListas }) {
             {estado.map((x, i) => <span key={i}>{x}</span>)}
           </div>
         )}
+        <Monedas valor={me.monedas} />
       </div>
       <h1 className="pf-nombre" id="alias">{me.alias}</h1>
       <div className="pf-sub">
-        <span id="nivel">Nivel {me.nivel}</span>
-        {me.clase && <><i className="pf-punto" aria-hidden="true" /><span>{me.clase.nombre}</span></>}
+        {me.clase && <span id="nivel">{me.clase.nombre}</span>}
         {me.prestigio ? <span className="pf-pill oro" title="Prestigio">{'★'.repeat(Math.min(me.prestigio, 10))}</span> : null}
         {me.energia && <span className="pf-pill" title="Energía">{RAYO}{me.energia.n}/{me.energia.max}</span>}
       </div>
-      <button className="pf-boton" type="button" onClick={() => abrir('ficha')}>{LAPIZ}Ver perfil</button>
-    </section>
-  );
-});
-
-const Cartera = memo(function Cartera({ me }) {
-  const pct = me.xpSig ? Math.min(100, me.xp / me.xpSig * 100) : 0;
-  return (
-    <>
-      <section className="pf-card pf-fila">
-        <span className="pf-et">Monedas</span>
-        <Monedas valor={me.monedas} />
-      </section>
-      <section className="pf-card pf-progreso">
-        <div className="pf-fila">
-          <span className="pf-et">Nivel {me.nivel}</span>
-          <span className="pf-valor" id="xp">{fmt(me.xp)} / {fmt(me.xpSig)} XP</span>
+      <div className="pf-xp">
+        <div className="pf-xp-t">
+          <b>Nivel {me.nivel}</b>
+          <span id="xp">{fmt(me.xp)} / {fmt(me.xpSig)} XP</span>
         </div>
         <div className="xpb"><div id="xpbar" style={{ width: pct + '%' }} /></div>
-      </section>
-    </>
+      </div>
+    </section>
   );
 });
 
@@ -386,7 +368,6 @@ export default function Inicio() {
       <div className={'pf-cuerpo' + (anima ? ' anima' : '')} key={pestana} role="tabpanel">
         {pestana === 'principal' ? (
           <>
-            <Cartera me={me} />
             <EventoX2 me={me} meT={meT} />
             <Atributos me={me} />
             <Clima me={me} meT={meT} />
