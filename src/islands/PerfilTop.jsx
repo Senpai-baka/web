@@ -31,6 +31,7 @@ export default function PerfilTop({ activo, empleo }) {
         xpSig={me?.xpSig}
         rol={empleo}
         avatar={{ yo: true, nombre: me?.alias }}
+        anim
         sello={[[num(me?.monedas), 'Monedas'], [me?.prestigio || 0, 'Prestigio'], [me?.nivel ?? '—', 'Nivel']]}
       />
       <p className="fc-sub">{SUBTITULO[activo]}</p>
