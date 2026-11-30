@@ -1,30 +1,6 @@
 import React, { useEffect, useRef } from 'react';
-import { ACC, ICONOS } from '../core/datos.js';
 import { useEstado } from '../core/estado.js';
-import { saltarAnimacion, cerrarHoja } from '../core/acciones.js';
-
-const CHISPAS = Array.from({ length: 8 }, (_, i) => i);
-
-export function Animacion() {
-  const k = useEstado(s => s.anim);
-  const ultima = useRef('minar');
-  if (k) ultima.current = k;
-  const a = ACC[ultima.current];
-  return (
-    <div className="anim" id="anim" hidden={!k} onClick={saltarAnimacion}>
-      <div className={'dib ' + a.fx} id="dib">
-        <div className="chispas" aria-hidden="true">
-          {CHISPAS.map(i => <i key={i} style={{ '--a': i * 45 + 'deg', '--n': i }} />)}
-        </div>
-        <div className="ondas" aria-hidden="true"><i /><i /></div>
-        <span className="ic" id="aicono" dangerouslySetInnerHTML={{ __html: ICONOS[a.ic] }} />
-      </div>
-      <p className="cap" id="acap" role="status">{a.v}</p>
-      <div className="barra-anim" aria-hidden="true"><i /></div>
-      <p className="mut peq">Toca para saltar</p>
-    </div>
-  );
-}
+import { cerrarHoja } from '../core/acciones.js';
 
 export function Hoja() {
   const h = useEstado(s => s.hoja);
