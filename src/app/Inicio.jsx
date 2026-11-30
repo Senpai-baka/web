@@ -120,7 +120,7 @@ const Perfil = memo(function Perfil({ me, meT, irListas }) {
             <Ava me={me} t={96} />
             {me.prestigio ? <span className="pf-corona" title="Prestigio">★<b>{me.prestigio}</b></span> : null}
           </div>
-          <h1 className="pf-nombre" id="alias">{me.alias}</h1>
+          <h1 className="pf-nombre nombre-vivo" id="alias">{me.alias}</h1>
           {me.clase && <span className="pf-clase" id="nivel">{me.clase.nombre}</span>}
         </div>
         <div className="pf-der">

@@ -602,3 +602,44 @@
   width: 18px;
   height: 18px;
 }
+
+#t-inicio .pf-nombre.nombre-vivo,
+#t-inicio .quien h1.nombre-vivo {
+  color: transparent;
+  background-image: linear-gradient(100deg,#cdb8ff 0%,#f0ad91 22%,#fff 38%,#d7b5ff 55%,#91d6bd 75%,#cdb8ff 100%);
+  background-size: 260% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: none;
+  padding-bottom: 2px;
+  animation: nombre-flujo 6s linear infinite,nombre-brillo 3.2s ease-in-out infinite,nombre-entra .9s cubic-bezier(.2,.8,.2,1) backwards;
+}
+@keyframes nombre-flujo {
+  to {
+    background-position: -260% 0;
+  }
+}
+@keyframes nombre-brillo {
+  0%,100% {
+    filter: drop-shadow(0 0 3px rgba(176,139,255,.55)) drop-shadow(0 0 8px rgba(176,139,255,.3));
+  }
+  50% {
+    filter: drop-shadow(0 0 5px rgba(255,255,255,.7)) drop-shadow(0 0 14px rgba(215,181,255,.75)) drop-shadow(0 0 24px rgba(240,173,145,.35));
+  }
+}
+@keyframes nombre-entra {
+  from {
+    opacity: 0;
+    letter-spacing: .14em;
+    filter: blur(6px);
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  #t-inicio .pf-nombre.nombre-vivo,
+  #t-inicio .quien h1.nombre-vivo {
+    animation: none;
+    background-position: 30% 0;
+    filter: drop-shadow(0 0 6px rgba(176,139,255,.5));
+  }
+}

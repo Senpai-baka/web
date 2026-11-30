@@ -66,7 +66,7 @@ const Hero = memo(function Hero({ me }) {
       <div className="hero-in">
         <div id="hero-ava"><Ava me={me} t={84} nv /></div>
         <div className="quien">
-          <h1 id="alias">{me.alias}</h1>
+          <h1 id="alias" className="nombre-vivo">{me.alias}</h1>
           <span className="peq mut" id="nivel">Nivel {me.nivel}</span>
           <div className="xpb"><div id="xpbar" style={{ width: Math.min(100, me.xp / me.xpSig * 100) + '%' }} /></div>
           <span className="peq mut" id="xp">{fmt(me.xp)} / {fmt(me.xpSig)} XP</span>

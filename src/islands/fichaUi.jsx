@@ -4,7 +4,7 @@ import { fmt } from '../lib/format.js';
 
 const num = v => fmt(Number(v || 0));
 
-export function Pase({ alias, nivel, xp, xpSig, rol, avatar, sello, anim }) {
+export function Pase({ alias, nivel, xp, xpSig, rol, avatar, sello }) {
   const pct = xpSig ? Math.min(100, Number(xp || 0) / xpSig * 100) : 0;
   return (
     <section className="fc-pase">
@@ -17,7 +17,7 @@ export function Pase({ alias, nivel, xp, xpSig, rol, avatar, sello, anim }) {
           <Avatar r={avatar || { nombre: alias }} />
         </div>
         <div className="fc-quien">
-          <h1 className={anim ? 'pag neon' : 'pag'}>{alias || 'Aventurero'}</h1>
+          <h1 className="pag">{alias || 'Aventurero'}</h1>
           <div className="fc-rol">
             <span>Nivel {nivel ?? '—'}</span>
             {rol ? <em>{rol}</em> : null}
