@@ -64,7 +64,7 @@ function Heroe({ me }) {
         </div>
         <div className="iv-quien">
           <h1 className="pag">RPG</h1>
-          <p className="iv-alias">{me.alias}</p>
+          <p className="iv-alias nombre-vivo">{me.alias}</p>
           {me.clase ? <span className="iv-clase">{me.clase.emoji} {me.clase.nombre}</span> : <span className="iv-clase sin">Sin clase</span>}
         </div>
         <div className="iv-nv"><small>Nivel</small><b>{me.nivel ?? '—'}</b></div>

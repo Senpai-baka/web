@@ -22,12 +22,11 @@ function Clase({ d, base }) {
   return (
     <>
       {c ? (
-        <div className="bloque vidrio">
+        <div className="bloque vidrio clase-estado">
           <div className="fila">
-            <strong>{c.emoji} {c.nombre}</strong>
+            <strong>Energía</strong>
             <span className="mut peq"><Pips n={c.energia.n} m={c.energia.max} /> {c.energia.n}/{c.energia.max}</span>
           </div>
-          <p className="mut peq">{c.desc}</p>
           {c.energia.n < c.energia.max && <p className="peq">Próxima energía en <Countdown fin={base + c.energia.faltaS * 1000} /></p>}
           {bloqueado && <p className="peq">🔒 Podrás cambiar de clase en <Countdown fin={fin} /></p>}
         </div>
@@ -36,8 +35,13 @@ function Clase({ d, base }) {
       )}
       <div className="clases">
         {d.clases.lista.map(k => (
-          <div className={'bloque vidrio clase ' + (k.actual ? 'actual' : '')} key={k.id}>
-            <div className="fila"><strong>{k.emoji} {k.nombre}</strong>{k.actual && <span className="etiq">Tu clase</span>}</div>
+          <details className={'bloque vidrio clase ' + (k.actual ? 'actual' : '')} key={k.id} open={k.actual}>
+            <summary className="clase-sum">
+              <strong>{k.emoji} {k.nombre}</strong>
+              {k.actual && <span className="etiq">Tu clase</span>}
+              <span className="mut peq clase-n">{k.habilidades.length} {k.habilidades.length === 1 ? 'habilidad' : 'habilidades'}</span>
+              <i className="chev" />
+            </summary>
             <p className="mut peq">{k.desc}</p>
             <div className="habs">
               {k.habilidades.map(h => (
@@ -63,7 +67,7 @@ function Clase({ d, base }) {
                 >{c ? 'Cambiar · ' + fmt(d.clases.cambio) : 'Elegir'}</Accion>
               </div>
             )}
-          </div>
+          </details>
         ))}
       </div>
     </>
@@ -257,7 +261,7 @@ export default function PerfilHeroe({ d, base }) {
   return (
     <>
       <Grupo t="Personaje" primero />
-      <Sec k="h-clase" titulo="Clase y habilidades" extra={d.clase ? d.clase.nombre : ''}><Clase d={d} base={base} /></Sec>
+      <Sec k="h-clase" titulo="Clase y habilidades" extra={d.clase ? `${d.clase.emoji || ''} ${d.clase.nombre} · ⚡ ${d.clase.energia.n}/${d.clase.energia.max}` : ''}><Clase d={d} base={base} /></Sec>
       <Sec k="h-atr" titulo="Atributos" extra={d.atributos.libres + ' libres'}><Atributos d={d} /></Sec>
       <Sec k="h-tal" titulo="Talentos" extra={d.clase ? d.talentos.libres + ' libres' : ''}><Talentos d={d} /></Sec>
       <Grupo t="Progreso" s="Expediciones, habilidades raras y prestigio" />
