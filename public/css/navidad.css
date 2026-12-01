@@ -96,13 +96,14 @@
   width: 100%;
   height: auto;
   overflow: visible;
-  fill: #0c0916;
+  fill: #1a1330;
+  filter: drop-shadow(0 0 1px rgba(244,239,255,.9)) drop-shadow(0 0 7px rgba(255,211,107,.4));
   animation: nv-mece 2.4s ease-in-out infinite;
 }
-.nv-trineo .nv-linea { fill: none; stroke: #0c0916; stroke-linecap: round; }
+.nv-trineo .nv-linea { fill: none; stroke: #1a1330; stroke-linecap: round; }
 .nv-trineo .nv-nariz { fill: #ff5a6e; filter: drop-shadow(0 0 3px #ff5a6e); }
 .nv-estela circle { fill: var(--nv-oro); animation: nv-chispa 1.2s ease-in-out infinite; }
-.nv-g-banner { top: -5px; height: 46px; z-index: 2; }
+.nv-g-banner { top: -7px; height: 34px; z-index: 2; }
 #t-inicio .pf-ava .nv-aro {
   position: absolute;
   z-index: 2;
@@ -118,11 +119,11 @@
 #t-inicio .pf-ava .nv-gorro {
   position: absolute;
   z-index: 3;
-  top: -16px;
-  left: -1px;
-  width: 54px;
+  top: -17px;
+  left: 6px;
+  width: 52px;
   height: auto;
-  transform: rotate(-15deg);
+  transform: rotate(-21deg);
   transform-origin: 50% 100%;
   filter: drop-shadow(0 2px 4px rgba(0,0,0,.45));
   pointer-events: none;
@@ -298,6 +299,9 @@
 }
 .navidad .nav button[aria-current="page"]::before {
   top: 10px;
+}
+.navidad .nav .pt {
+  top: 13px;
 }
 .navidad .nav button[aria-current="page"] svg {
   filter: drop-shadow(0 0 6px rgba(215,181,255,.6));
