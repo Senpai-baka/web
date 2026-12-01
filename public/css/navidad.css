@@ -85,9 +85,9 @@
 }
 .nv-trineo {
   position: absolute;
-  top: 34px;
+  top: 42px;
   left: 0;
-  width: 100px;
+  width: 92px;
   transform: translateX(-110%);
   animation: nv-vuelo 24s linear 1.5s infinite;
 }
@@ -118,29 +118,23 @@
 #t-inicio .pf-ava .nv-gorro {
   position: absolute;
   z-index: 3;
-  top: -28px;
-  left: -12px;
-  width: 66px;
+  top: -16px;
+  left: -1px;
+  width: 54px;
   height: auto;
-  transform: rotate(-20deg);
-  filter: drop-shadow(0 3px 5px rgba(0,0,0,.45));
+  transform: rotate(-15deg);
+  transform-origin: 50% 100%;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,.45));
   pointer-events: none;
+}
+.navidad #t-inicio .pf-corona {
+  z-index: 4;
+  top: 0;
+  right: -14px;
 }
 .nv-gorro-rojo { fill: #d8394f; }
 .nv-gorro-sombra { fill: #a8263a; opacity: .55; }
 .nv-gorro-piel { fill: #f4efff; }
-.navidad .top .logo { position: relative; }
-.nv-gorro-logo {
-  position: absolute;
-  top: -13px;
-  left: -9px;
-  width: 34px;
-  height: auto;
-  transform: rotate(-22deg);
-  filter: drop-shadow(0 2px 3px rgba(0,0,0,.45));
-  pointer-events: none;
-}
-.top.fino .nv-gorro-logo { top: -11px; left: -8px; width: 26px; }
 .navidad .top:not(.fino) { margin-bottom: calc(var(--e1,8px) + 26px); }
 .nv-guirnalda.nv-top {
   top: auto;
@@ -258,6 +252,12 @@
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 24'%3E%3Cpath d='M16 12 C12 5 6 4 2 6 C4 7 3 9 5 10 C4 12 6 13 8 13 C9 15 12 14 16 12 Z' fill='%232f8a5c'/%3E%3Cpath d='M16 12 C20 5 26 4 30 6 C28 7 29 9 27 10 C28 12 26 13 24 13 C23 15 20 14 16 12 Z' fill='%23246f49'/%3E%3Cpath d='M16 12 C11 8 7 7 4 7 M16 12 C21 8 25 7 28 7' stroke='%23174d33' stroke-width='.8' fill='none'/%3E%3Ccircle cx='14' cy='14' r='2.6' fill='%23e0384f'/%3E%3Ccircle cx='18' cy='14.4' r='2.6' fill='%23c92a42'/%3E%3Ccircle cx='16' cy='11.2' r='2.6' fill='%23ff5a6e'/%3E%3Ccircle cx='15.2' cy='10.4' r='.8' fill='%23fff' opacity='.7'/%3E%3C/svg%3E") 10px 4px / 28px 21px no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 18'%3E%3Cpath d='M0 0 H60 V5 C56 9 52 6 48 7 C45 8 44 12 41 11 C38 10 39 6 34 6 C29 6 28 9 24 8 C21 7 20 5 16 6 C12 7 11 10 7 9 C4 8 3 5 0 5 Z' fill='%23f4efff'/%3E%3Cpath d='M44 10 L45.5 17 L47 9.5 Z M12 8.5 L13 14 L14.2 8.2 Z M28 7 L28.8 11 L29.8 6.8 Z' fill='%23cfe3ff' opacity='.85'/%3E%3Cpath d='M0 1.4 H60' stroke='%23ffffff' stroke-width='1.2' opacity='.7'/%3E%3C/svg%3E") 0 0 / 60px 18px repeat-x;
   filter: drop-shadow(0 1px 1px rgba(0,0,0,.28));
 }
+.navidad #t-inicio .zona .arte .aro {
+  top: 20px;
+}
+.navidad .ticket {
+  padding-top: 26px;
+}
 .navidad .grupo h2::before {
   width: 22px;
   height: 16px;
@@ -292,9 +292,12 @@
 .navidad .nav::after {
   left: 34px;
   right: 34px;
-  top: 0;
+  top: -8px;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 20'%3E%3Ccircle cx='9' cy='14' r='5' fill='%23ff5a6e' opacity='.35'/%3E%3Crect x='7.6' y='9' width='2.8' height='2.4' rx='.5' fill='%23d9b770'/%3E%3Cellipse cx='9' cy='14' rx='2.3' ry='3.2' fill='%23ff5a6e'/%3E%3Cellipse cx='8.3' cy='12.8' rx='.6' ry='1' fill='%23fff' opacity='.75'/%3E%3Ccircle cx='27' cy='14' r='5' fill='%23ffd36b' opacity='.35'/%3E%3Crect x='25.6' y='9' width='2.8' height='2.4' rx='.5' fill='%23d9b770'/%3E%3Cellipse cx='27' cy='14' rx='2.3' ry='3.2' fill='%23ffd36b'/%3E%3Cellipse cx='26.3' cy='12.8' rx='.6' ry='1' fill='%23fff' opacity='.75'/%3E%3Ccircle cx='45' cy='14' r='5' fill='%236be3a0' opacity='.35'/%3E%3Crect x='43.6' y='9' width='2.8' height='2.4' rx='.5' fill='%23d9b770'/%3E%3Cellipse cx='45' cy='14' rx='2.3' ry='3.2' fill='%236be3a0'/%3E%3Cellipse cx='44.3' cy='12.8' rx='.6' ry='1' fill='%23fff' opacity='.75'/%3E%3Ccircle cx='63' cy='14' r='5' fill='%237cc4ff' opacity='.35'/%3E%3Crect x='61.6' y='9' width='2.8' height='2.4' rx='.5' fill='%23d9b770'/%3E%3Cellipse cx='63' cy='14' rx='2.3' ry='3.2' fill='%237cc4ff'/%3E%3Cellipse cx='62.3' cy='12.8' rx='.6' ry='1' fill='%23fff' opacity='.75'/%3E%3C/svg%3E") 0 0 / 72px 20px repeat-x;
   animation: nv-foco 1.9s ease-in-out infinite;
+}
+.navidad .nav button[aria-current="page"]::before {
+  top: 10px;
 }
 .navidad .nav button[aria-current="page"] svg {
   filter: drop-shadow(0 0 6px rgba(215,181,255,.6));
@@ -339,7 +342,7 @@
 @keyframes nv-foco { 0%,100% { opacity: 1; } 50% { opacity: .45; } }
 @keyframes nv-lampara { 0%,100% { opacity: 1; } 60% { opacity: .78; } }
 @keyframes nv-humo { 0% { transform: translate(0,0) scale(.6); opacity: 0; } 15% { opacity: .7; } 100% { transform: translate(10px,-22px) scale(1.8); opacity: 0; } }
-@keyframes nv-vuelo { 0% { transform: translate(-110%,14px); } 100% { transform: translate(calc(100vw + 10%),-20px); } }
+@keyframes nv-vuelo { 0% { transform: translate(-110%,8px); } 100% { transform: translate(calc(100vw + 10%),-6px); } }
 @keyframes nv-mece { 0%,100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-4px) rotate(-7deg); } }
 @keyframes nv-chispa { 0%,100% { opacity: 1; } 50% { opacity: .15; } }
 @keyframes nv-gira { to { transform: rotate(360deg); } }
