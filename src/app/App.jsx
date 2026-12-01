@@ -17,6 +17,7 @@ import Bloqueo from './Bloqueo.jsx';
 import Inicio from './Inicio.jsx';
 import Nav from './Nav.jsx';
 import { Hoja, Toast } from './Superposiciones.jsx';
+import { NAVIDAD, marcarNavidad, Nieve } from './Navidad.jsx';
 
 const Pestana = memo(TabHost);
 const TABS_LIBRES = new Set(['ficha', 'jugador', 'ajustes']);
@@ -31,6 +32,7 @@ export default function App() {
   const libre = !bloqueada || TABS_LIBRES.has(tab);
 
   useEffect(() => {
+    marcarNavidad();
     iniciarAvisos();
     iniciarTacto();
     iniciarScroll();
@@ -83,6 +85,7 @@ export default function App() {
   return (
     <>
       <div id="petalas" aria-hidden="true" />
+      {NAVIDAD && <Nieve />}
       <main id="app" className={panel ? 'con-nav' : undefined}>
         <Cabecera panel={panel} fino={panel && tab === 'inicio'} oculta={panel && tab === 'ajustes'} />
         <Login visible={vista === 'login'} />

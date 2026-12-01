@@ -3,6 +3,7 @@ import { BOT_NUMBER, escena } from '../core/datos.js';
 import { useEstado } from '../core/estado.js';
 import { entrar } from '../core/sesion.js';
 import Svg from './Svg.jsx';
+import { NAVIDAD, FranjaNavidad } from './Navidad.jsx';
 
 const ESCENA = escena('l');
 
@@ -55,6 +56,7 @@ export default function Login({ visible }) {
       <div className="lg-cuerpo">
         <h1>Conecta con Isla</h1>
         <p className="mut lg-sub">Entra con tu cuenta de WhatsApp. Nunca te pedimos tu número.</p>
+        {NAVIDAD && <FranjaNavidad />}
         <ol className="pasos">
           {PASOS.map(([titulo, ayuda], i) => (
             <li key={i}>

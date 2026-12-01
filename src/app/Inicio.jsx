@@ -12,6 +12,7 @@ import { Ava } from './Foto.jsx';
 import { API } from '../lib/api.js';
 import Decor from './Decor.jsx';
 import EventoFranja from './EventoFranja.jsx';
+import { NAVIDAD, BannerNavidad, Gorro, LucesAro, FranjaNavidad } from './Navidad.jsx';
 
 const reducir = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const CHISPAS = Array.from({ length: 8 }, (_, i) => i);
@@ -95,7 +96,7 @@ function Listas({ ir }) {
   );
 }
 
-function Banner({ v }) {
+function Banner({ v, navidad }) {
   const [fallo, setFallo] = useState(false);
   const [listo, setListo] = useState(false);
   useEffect(() => {
@@ -118,21 +119,24 @@ function Banner({ v }) {
           onError={() => setFallo(true)}
         />
       ) : null}
+      {navidad && <BannerNavidad fondo={!v || fallo} />}
     </div>
   );
 }
 
-const Perfil = memo(function Perfil({ me, meT, irListas }) {
+const Perfil = memo(function Perfil({ me, meT, irListas, navidad }) {
   const [nota, setNota] = useState(null);
   const alternar = k => setNota(n => (n === k ? null : k));
   const pct = me.xpSig ? Math.min(100, me.xp / me.xpSig * 100) : 0;
   return (
     <section className="pf" aria-label="Tu perfil">
-      <Banner v={me.banner} />
+      <Banner v={me.banner} navidad={navidad} />
       <div className="pf-in">
         <div className="pf-izq" role="button" tabIndex={0} aria-label="Ver mi ficha" onClick={() => abrir('ficha')} onKeyDown={ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); abrir('ficha'); } }}>
           <div className="pf-ava" id="hero-ava">
             <Ava me={me} t={96} />
+            {navidad && <LucesAro />}
+            {navidad && <Gorro />}
             {me.prestigio ? <span className="pf-corona" title="Prestigio">★<b>{me.prestigio}</b></span> : null}
           </div>
           <h1 className="pf-nombre nombre-vivo" id="alias">{me.alias}</h1>
@@ -356,6 +360,7 @@ export default function Inicio() {
   const tot = useEstado(s => s.tot);
   const [pestana, setPestana] = useState(pestanaGuardada);
   const [anima, setAnima] = useState(false);
+  const navidad = NAVIDAD;
 
   if (!me) return null;
 
@@ -381,8 +386,9 @@ export default function Inicio() {
 
   return (
     <>
-      <Perfil me={me} meT={meT} irListas={irListas} />
+      <Perfil me={me} meT={meT} irListas={irListas} navidad={navidad} />
       <EventoFranja me={me} meT={meT} />
+      {navidad && <FranjaNavidad />}
       <Pestanas valor={pestana} cambiar={cambiar} />
       <div className={'pf-cuerpo' + (anima ? ' anima' : '')} key={pestana} role="tabpanel">
         {pestana === 'principal' ? (
