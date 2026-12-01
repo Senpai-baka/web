@@ -47,7 +47,7 @@ function Muneco({ items, activo, onSel, clase, tipos }) {
                 {it.plus > 0 && <b className="mas">+{it.plus}</b>}
                 <i className="eq">E</i>
               </button>
-            ) : <div className="slot vacio"><span className="si">{emoji}</span></div>}
+            ) : <div className="slot vacio" role="img" aria-label={`${nombre}: vacío`}><span className="si">{emoji}</span></div>}
             <span>{nombre}</span>
           </div>
         );
