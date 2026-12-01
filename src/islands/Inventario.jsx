@@ -1,9 +1,6 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import { useMe } from '../bridge/store.js';
 import { inventarioSeccion, cambiarInventario } from '../bridge/acciones.js';
-import { fmt } from '../lib/format.js';
-import { API } from '../lib/api.js';
-import { Ava } from '../app/Foto.jsx';
 import Objetos from './inventario/Objetos.jsx';
 import Equipo from './inventario/Equipo.jsx';
 import Forja from './inventario/Forja.jsx';
@@ -24,70 +21,6 @@ const SUBTITULO = {
 };
 
 const trazo = { fill: 'none', stroke: 'currentColor', strokeWidth: 1.8, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': 'true' };
-
-function Banner({ v }) {
-  const [fallo, setFallo] = useState(false);
-  const [listo, setListo] = useState(false);
-  useEffect(() => {
-    setFallo(false);
-    setListo(false);
-  }, [v]);
-  const revisar = img => {
-    if (img && img.complete && img.naturalWidth) setListo(true);
-  };
-  return (
-    <div className="iv-banner">
-      {v && !fallo ? (
-        <img
-          ref={revisar}
-          className={listo ? 'listo' : undefined}
-          src={`${API}/api/banner?v=${v}`}
-          alt=""
-          decoding="async"
-          onLoad={() => setListo(true)}
-          onError={() => setFallo(true)}
-        />
-      ) : null}
-    </div>
-  );
-}
-
-function Heroe({ me }) {
-  const pct = me.xpSig ? Math.min(100, me.xp / me.xpSig * 100) : 0;
-  return (
-    <section className="iv-hero" aria-label="Tu héroe">
-      <Banner v={me.banner} />
-      <div className="iv-hero-in">
-        <div className="iv-ava">
-          <Ava me={me} t={72} />
-          {me.prestigio ? <span className="iv-corona" title="Prestigio">★<b>{me.prestigio}</b></span> : null}
-        </div>
-        <div className="iv-quien">
-          <h1 className="pag">RPG</h1>
-          <p className="iv-alias nombre-vivo">{me.alias}</p>
-          {me.clase ? <span className="iv-clase">{me.clase.emoji} {me.clase.nombre}</span> : <span className="iv-clase sin">Sin clase</span>}
-        </div>
-        <div className="iv-nv"><small>Nivel</small><b>{me.nivel ?? '—'}</b></div>
-      </div>
-      <div className="iv-xp">
-        <span>EXP {fmt(me.xp || 0)} / {fmt(me.xpSig || 0)}</span>
-        <div className="xpb"><div style={{ width: pct + '%' }} /></div>
-      </div>
-      <div className="iv-recursos">
-        <div className="iv-recurso oro" title="Monedas">
-          <svg viewBox="0 0 24 24" {...trazo}><circle cx="12" cy="12" r="9" /><path d="M12 7 C15 9 15 13 12 17 C9 13 9 9 12 7Z" /></svg>
-          <span>{fmt(me.monedas || 0)}</span>
-        </div>
-        {me.energia ? (
-          <div className="iv-recurso" title="Energía">
-            <svg viewBox="0 0 24 24" {...trazo}><path d="M13 3 L5 13.5 H11 L10 21 L19 10 H13 Z" /></svg>
-            <span>{me.energia.n}/{me.energia.max}</span>
-          </div>
-        ) : null}
-      </div>
-    </section>
-  );
-}
 
 function Bolsa({ b, items }) {
   const usados = b.usados ?? items ?? 0;
@@ -112,11 +45,10 @@ export default function Inventario({ d, base }) {
   const seccion = OPCIONES.some(o => o[0] === inventarioSeccion()) ? inventarioSeccion() : 'equipo';
   return (
     <div className="inventario-ui iv">
-      {me ? (
-        <Heroe me={me} />
-      ) : (
-        <header className="iv-cab"><h1 className="pag">RPG</h1></header>
-      )}
+      <header className="iv-cab">
+        <h1 className="pag">RPG</h1>
+        {me ? <div className="iv-nv"><small>Nivel</small><b>{me.nivel ?? '—'}</b></div> : null}
+      </header>
       <div className="iv-tabs" role="tablist" aria-label="Sección del RPG">
         {OPCIONES.map(([k, n, ic]) => (
           <button key={k} type="button" role="tab" aria-selected={k === seccion} onClick={() => cambiarInventario(k)}>
