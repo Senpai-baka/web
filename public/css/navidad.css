@@ -280,28 +280,29 @@
 .navidad .nav::after {
   content: "";
   position: absolute;
-  top: -10px;
-  height: 20px;
+  top: -7px;
+  height: 14px;
   pointer-events: none;
 }
 .navidad .nav::before {
   left: 18px;
   right: 18px;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -8 24 24'%3E%3Cpath d='M0 0 L-5 13 L-2.6 11.6 L-1.4 14.4 Z M0 0 L5 13 L2.6 11.6 L1.4 14.4 Z' fill='%23b52a3f'/%3E%3Cpath d='M0 0 C-4 -7 -12 -6 -11 -1 C-10 4 -4 3 0 0 Z M0 0 C4 -7 12 -6 11 -1 C10 4 4 3 0 0 Z' fill='%23d8394f'/%3E%3Ccircle r='2.4' fill='%23a82238'/%3E%3C/svg%3E") 0 50% / 22px 22px no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -8 24 24'%3E%3Cpath d='M0 0 L-5 13 L-2.6 11.6 L-1.4 14.4 Z M0 0 L5 13 L2.6 11.6 L1.4 14.4 Z' fill='%23b52a3f'/%3E%3Cpath d='M0 0 C-4 -7 -12 -6 -11 -1 C-10 4 -4 3 0 0 Z M0 0 C4 -7 12 -6 11 -1 C10 4 4 3 0 0 Z' fill='%23d8394f'/%3E%3Ccircle r='2.4' fill='%23a82238'/%3E%3C/svg%3E") 100% 50% / 22px 22px no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 20'%3E%3Cpath d='M0 10H36' stroke='%23123826' stroke-width='8'/%3E%3Cpath d='M0 10H36' stroke='%232c7a52' stroke-width='12' stroke-dasharray='1.1 2.1'/%3E%3Cpath d='M0 10H36' stroke='%2346a372' stroke-width='8' stroke-dasharray='.9 3.1' stroke-dashoffset='1.4'/%3E%3Cpath d='M0 10H36' stroke='%231d5a3e' stroke-width='14' stroke-dasharray='.7 4.3' stroke-dashoffset='2.6' opacity='.9'/%3E%3Cpath d='M0 6.6H36' stroke='%23f4efff' stroke-width='2.4' stroke-dasharray='4 7' stroke-linecap='round' opacity='.85'/%3E%3C/svg%3E") 0 50% / 36px 20px repeat-x;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -8 24 24'%3E%3Cpath d='M0 0 L-5 13 L-2.6 11.6 L-1.4 14.4 Z M0 0 L5 13 L2.6 11.6 L1.4 14.4 Z' fill='%23b52a3f'/%3E%3Cpath d='M0 0 C-4 -7 -12 -6 -11 -1 C-10 4 -4 3 0 0 Z M0 0 C4 -7 12 -6 11 -1 C10 4 4 3 0 0 Z' fill='%23d8394f'/%3E%3Ccircle r='2.4' fill='%23a82238'/%3E%3C/svg%3E") 0 50% / 16px 16px no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -8 24 24'%3E%3Cpath d='M0 0 L-5 13 L-2.6 11.6 L-1.4 14.4 Z M0 0 L5 13 L2.6 11.6 L1.4 14.4 Z' fill='%23b52a3f'/%3E%3Cpath d='M0 0 C-4 -7 -12 -6 -11 -1 C-10 4 -4 3 0 0 Z M0 0 C4 -7 12 -6 11 -1 C10 4 4 3 0 0 Z' fill='%23d8394f'/%3E%3Ccircle r='2.4' fill='%23a82238'/%3E%3C/svg%3E") 100% 50% / 16px 16px no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 20'%3E%3Cpath d='M0 10H36' stroke='%23123826' stroke-width='8'/%3E%3Cpath d='M0 10H36' stroke='%232c7a52' stroke-width='12' stroke-dasharray='1.1 2.1'/%3E%3Cpath d='M0 10H36' stroke='%2346a372' stroke-width='8' stroke-dasharray='.9 3.1' stroke-dashoffset='1.4'/%3E%3Cpath d='M0 10H36' stroke='%231d5a3e' stroke-width='14' stroke-dasharray='.7 4.3' stroke-dashoffset='2.6' opacity='.9'/%3E%3Cpath d='M0 6.6H36' stroke='%23f4efff' stroke-width='2.4' stroke-dasharray='4 7' stroke-linecap='round' opacity='.85'/%3E%3C/svg%3E") 0 50% / 25px 14px repeat-x;
   filter: drop-shadow(0 2px 3px rgba(0,0,0,.4));
 }
 .navidad .nav::after {
   left: 34px;
   right: 34px;
-  top: -8px;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 20'%3E%3Ccircle cx='9' cy='14' r='5' fill='%23ff5a6e' opacity='.35'/%3E%3Crect x='7.6' y='9' width='2.8' height='2.4' rx='.5' fill='%23d9b770'/%3E%3Cellipse cx='9' cy='14' rx='2.3' ry='3.2' fill='%23ff5a6e'/%3E%3Cellipse cx='8.3' cy='12.8' rx='.6' ry='1' fill='%23fff' opacity='.75'/%3E%3Ccircle cx='27' cy='14' r='5' fill='%23ffd36b' opacity='.35'/%3E%3Crect x='25.6' y='9' width='2.8' height='2.4' rx='.5' fill='%23d9b770'/%3E%3Cellipse cx='27' cy='14' rx='2.3' ry='3.2' fill='%23ffd36b'/%3E%3Cellipse cx='26.3' cy='12.8' rx='.6' ry='1' fill='%23fff' opacity='.75'/%3E%3Ccircle cx='45' cy='14' r='5' fill='%236be3a0' opacity='.35'/%3E%3Crect x='43.6' y='9' width='2.8' height='2.4' rx='.5' fill='%23d9b770'/%3E%3Cellipse cx='45' cy='14' rx='2.3' ry='3.2' fill='%236be3a0'/%3E%3Cellipse cx='44.3' cy='12.8' rx='.6' ry='1' fill='%23fff' opacity='.75'/%3E%3Ccircle cx='63' cy='14' r='5' fill='%237cc4ff' opacity='.35'/%3E%3Crect x='61.6' y='9' width='2.8' height='2.4' rx='.5' fill='%23d9b770'/%3E%3Cellipse cx='63' cy='14' rx='2.3' ry='3.2' fill='%237cc4ff'/%3E%3Cellipse cx='62.3' cy='12.8' rx='.6' ry='1' fill='%23fff' opacity='.75'/%3E%3C/svg%3E") 0 0 / 72px 20px repeat-x;
+  top: -5px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 20'%3E%3Ccircle cx='9' cy='14' r='5' fill='%23ff5a6e' opacity='.35'/%3E%3Crect x='7.6' y='9' width='2.8' height='2.4' rx='.5' fill='%23d9b770'/%3E%3Cellipse cx='9' cy='14' rx='2.3' ry='3.2' fill='%23ff5a6e'/%3E%3Cellipse cx='8.3' cy='12.8' rx='.6' ry='1' fill='%23fff' opacity='.75'/%3E%3Ccircle cx='27' cy='14' r='5' fill='%23ffd36b' opacity='.35'/%3E%3Crect x='25.6' y='9' width='2.8' height='2.4' rx='.5' fill='%23d9b770'/%3E%3Cellipse cx='27' cy='14' rx='2.3' ry='3.2' fill='%23ffd36b'/%3E%3Cellipse cx='26.3' cy='12.8' rx='.6' ry='1' fill='%23fff' opacity='.75'/%3E%3Ccircle cx='45' cy='14' r='5' fill='%236be3a0' opacity='.35'/%3E%3Crect x='43.6' y='9' width='2.8' height='2.4' rx='.5' fill='%23d9b770'/%3E%3Cellipse cx='45' cy='14' rx='2.3' ry='3.2' fill='%236be3a0'/%3E%3Cellipse cx='44.3' cy='12.8' rx='.6' ry='1' fill='%23fff' opacity='.75'/%3E%3Ccircle cx='63' cy='14' r='5' fill='%237cc4ff' opacity='.35'/%3E%3Crect x='61.6' y='9' width='2.8' height='2.4' rx='.5' fill='%23d9b770'/%3E%3Cellipse cx='63' cy='14' rx='2.3' ry='3.2' fill='%237cc4ff'/%3E%3Cellipse cx='62.3' cy='12.8' rx='.6' ry='1' fill='%23fff' opacity='.75'/%3E%3C/svg%3E") 0 0 / 50px 14px repeat-x;
   animation: nv-foco 1.9s ease-in-out infinite;
 }
 .navidad .nav button[aria-current="page"]::before {
-  top: 10px;
+  top: 9px;
 }
 .navidad .nav .pt {
-  top: 13px;
+  top: 11px;
+  right: calc(50% - 26px);
 }
 .navidad .nav button[aria-current="page"] svg {
   filter: drop-shadow(0 0 6px rgba(215,181,255,.6));
