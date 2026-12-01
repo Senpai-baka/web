@@ -108,6 +108,31 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+.iv .iv-alias.nombre-vivo {
+  width: fit-content;
+  max-width: 100%;
+  padding-bottom: 2px;
+  color: transparent;
+  background-image: linear-gradient(100deg,#cdb8ff 0%,#f0ad91 22%,#fff 38%,#d7b5ff 55%,#91d6bd 75%,#cdb8ff 100%);
+  background-size: 260% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: iv-flujo 6s linear infinite,iv-brillo 3.2s ease-in-out infinite;
+}
+@keyframes iv-flujo {
+  to {
+    background-position: -260% 0;
+  }
+}
+@keyframes iv-brillo {
+  0%,100% {
+    filter: drop-shadow(0 0 3px rgba(176,139,255,.5));
+  }
+  50% {
+    filter: drop-shadow(0 0 8px rgba(215,181,255,.7));
+  }
+}
 .iv .iv-clase {
   display: inline-block;
   max-width: 100%;
@@ -475,13 +500,13 @@
 
 .iv .pj.muneco {
   position: relative;
-  grid-template-columns: 64px minmax(0,1fr) 64px;
+  grid-template-columns: 58px minmax(0,1fr) 58px;
   grid-template-areas: "casco hero arma" "coraza hero guantes" "pantalones hero amuleto" "botas hero apoyo";
   align-items: center;
   justify-items: center;
-  gap: 8px;
+  gap: 4px 8px;
   margin-top: 12px;
-  padding: 14px 12px 12px;
+  padding: 12px 12px 10px;
   border-radius: 18px;
   background:
     radial-gradient(ellipse 60% 34% at 50% 64%,rgba(205,184,255,.2),transparent 70%),
@@ -491,18 +516,18 @@
 .iv .pj .hueco {
   display: grid;
   justify-items: center;
-  gap: 5px;
+  gap: 4px;
   width: 100%;
 }
 .iv .pj .hueco > span {
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: 700;
   color: var(--mut);
 }
 .iv .pj .hueco .slot {
   width: 100%;
-  max-width: 60px;
-  font-size: 26px;
+  max-width: 54px;
+  font-size: 24px;
 }
 .iv .pj-hero {
   align-self: stretch;
@@ -528,8 +553,9 @@
   position: relative;
   z-index: 1;
   width: 100%;
-  max-width: 170px;
+  max-width: 190px;
   height: auto;
+  transform: translateY(-4%);
 }
 
 .iv .iv-chips {
@@ -754,6 +780,16 @@
   font: 800 14.5px/1.2 var(--font);
   color: var(--petal);
 }
+.iv .btns > .mini:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+.iv .mini:focus-visible {
+  outline: 2px solid var(--iv-acento);
+  outline-offset: 2px;
+}
+.iv .mini:active {
+  transform: scale(.97);
+}
 .iv .mini.pri {
   background: var(--iv-acento) !important;
   box-shadow: none;
@@ -839,7 +875,10 @@
 
 .iv .clases {
   display: grid;
-  gap: 10px;
+  gap: 8px;
+}
+.iv .clases > .clase {
+  margin-top: 0;
 }
 .iv .clase {
   padding: 14px;
@@ -849,8 +888,52 @@
   background: linear-gradient(160deg,rgba(205,184,255,.16),var(--iv-card2) 60%) !important;
   box-shadow: inset 0 0 0 1.5px rgba(205,184,255,.5) !important;
 }
-.iv .clase > .fila strong {
-  font: 800 17px/1.2 var(--font);
+.iv .clase-estado {
+  margin-bottom: 4px;
+}
+.iv .clase-sum {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+  list-style: none;
+  cursor: pointer;
+}
+.iv .clase-sum::-webkit-details-marker {
+  display: none;
+}
+.iv .clase-sum strong {
+  font: 800 16px/1.2 var(--font);
+  white-space: nowrap;
+}
+.iv .clase-sum .etiq {
+  margin-left: 0;
+  white-space: nowrap;
+}
+.iv .clase-sum .clase-n {
+  margin-left: auto;
+  font-size: 12.5px;
+  white-space: nowrap;
+}
+.iv .clase-sum .chev {
+  flex: none;
+  margin: 0 4px 3px 2px;
+}
+.iv .clase:not([open]) > .clase-sum .chev {
+  transform: rotate(45deg);
+  margin-bottom: 3px;
+}
+.iv .clase[open] > .clase-sum .chev {
+  transform: rotate(-135deg);
+  margin-bottom: -3px;
+}
+.iv .clase[open] > .clase-sum {
+  margin-bottom: 6px;
+}
+.iv .clase-sum:focus-visible {
+  outline: 2px solid var(--iv-acento);
+  outline-offset: 4px;
+  border-radius: 8px;
 }
 .iv .habs {
   display: grid;
@@ -1134,7 +1217,11 @@
     font-size: 12.5px;
   }
   .iv .pj.muneco {
-    grid-template-columns: 54px minmax(0,1fr) 54px;
+    grid-template-columns: 50px minmax(0,1fr) 50px;
+  }
+  .iv .pj .hueco .slot {
+    max-width: 48px;
+    font-size: 22px;
   }
 }
 
@@ -1142,6 +1229,10 @@
   .iv .iv-cuerpo,
   .iv .iv-pips i.on {
     animation: none;
+  }
+  .iv .iv-alias.nombre-vivo {
+    animation: none;
+    background-position: 30% 0;
   }
   .iv .iv-tabs button,
   .iv .iv-tabs button::after {
