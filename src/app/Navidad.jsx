@@ -201,7 +201,7 @@ export function BannerNavidad({ fondo }) {
         </svg>
       )}
       <div className="nv-trineo"><Trineo /></div>
-      <Guirnalda className="nv-g-banner" />
+      <Guirnalda className="nv-g-banner" ancho={82} />
     </div>
   );
 }
