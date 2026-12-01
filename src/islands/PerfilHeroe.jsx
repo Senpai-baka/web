@@ -2,6 +2,7 @@ import React from 'react';
 import { fmt, dur } from '../lib/format.js';
 import { Sec, Countdown, Accion } from './ui.jsx';
 import { Emo } from './Icono.jsx';
+import { Grupo } from './inventario/comun.jsx';
 
 const Pips = ({ n, m }) => (
   <span className="pips">
@@ -255,9 +256,11 @@ function Prestigio({ d }) {
 export default function PerfilHeroe({ d, base }) {
   return (
     <>
+      <Grupo t="Personaje" primero />
       <Sec k="h-clase" titulo="Clase y habilidades" extra={d.clase ? d.clase.nombre : ''}><Clase d={d} base={base} /></Sec>
       <Sec k="h-atr" titulo="Atributos" extra={d.atributos.libres + ' libres'}><Atributos d={d} /></Sec>
       <Sec k="h-tal" titulo="Talentos" extra={d.clase ? d.talentos.libres + ' libres' : ''}><Talentos d={d} /></Sec>
+      <Grupo t="Progreso" s="Expediciones, habilidades raras y prestigio" />
       <Sec k="h-exp" titulo="Expediciones" extra={d.expedicion.curso ? 'En curso' : ''}><Expediciones d={d} base={base} /></Sec>
       <Sec k="h-raras" titulo="Habilidades raras" extra={d.raras ? '📚 ' + fmt(d.raras.estudio) : ''}><Raras d={d} /></Sec>
       <Sec k="h-pre" titulo="Prestigio" extra={d.prestigio.n + '/' + d.prestigio.max}><Prestigio d={d} /></Sec>
