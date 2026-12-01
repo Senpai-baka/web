@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { Sec, Vacio, Accion, Titulo, Slot, Countdown } from '../ui.jsx';
+import { Sec, Vacio, Accion, Slot, Countdown } from '../ui.jsx';
+import { Grupo } from './comun.jsx';
 import { Emo } from '../Icono.jsx';
 import { ORDEN_EQUIPO, claveEquipo, infoEquipo, colorEquipo, rangoEquipo } from '../rareza.js';
 import { aviso } from '../../bridge/acciones.js';
@@ -59,6 +60,22 @@ function Muneco({ items, activo, onSel, clase, tipos }) {
 }
 
 const ICONO_STAT = { fuerza: '⚔️', vigor: '❤️', suerte: '🍀' };
+
+function Resumen({ d }) {
+  const s = d.stats;
+  if (!s) return null;
+  return (
+    <div className="iv-chips">
+      {['fuerza', 'vigor', 'suerte'].map(k => (
+        <div key={k}>
+          <span aria-hidden="true">{ICONO_STAT[k]}</span>
+          <b>{fmt(Number(s[k] || 0))}</b>
+          <small>{k.charAt(0).toUpperCase() + k.slice(1)}</small>
+        </div>
+      ))}
+    </div>
+  );
+}
 const NOMBRE_STAT = { fuerza: 'Fuerza', vigor: 'Vigor', suerte: 'Suerte' };
 
 function Estadisticas({ d, base }) {
@@ -332,14 +349,14 @@ function Detalle({ d, activo, actual }) {
       <div className="btns">
         {activo.equipado
           ? <Accion ruta="/api/equipo/desequipar" cuerpo={{ tipo: activo.tipo }}>Quitar</Accion>
-          : <Accion ruta="/api/equipo/equipar" cuerpo={{ id: activo.id }}>Equipar</Accion>}
+          : <Accion cls="pri" ruta="/api/equipo/equipar" cuerpo={{ id: activo.id }}>Equipar</Accion>}
         {m
-          ? <Accion ruta="/api/equipo/mejorar" cuerpo={{ id: activo.id }} motivo={motivoMejora}>Mejorar +{(activo.plus || 0) + 1}</Accion>
+          ? <Accion cls="pri" ruta="/api/equipo/mejorar" cuerpo={{ id: activo.id }} motivo={motivoMejora}>Mejorar +{(activo.plus || 0) + 1}</Accion>
           : <button className="mini" type="button" aria-disabled="true" onClick={() => aviso('Esta pieza ya alcanzó su mejora máxima.')}>Al máximo</button>}
         {m && <Accion ruta="/api/equipo/mejorar" cuerpo={{ id: activo.id, piedra: true }} motivo={motivoPiedra}>💎 Con piedra · {m.probPiedra}%</Accion>}
         {activo.reparar && <Accion ruta="/api/equipo/reparar" cuerpo={{ id: activo.id }} motivo={!activo.reparar.puede ? 'Te faltan monedas.' : null}>Reparar {fmt(activo.reparar.monedas)}</Accion>}
-        <Accion ruta="/api/equipo/desmontar" cuerpo={{ id: activo.id }} confirmar={`¿Desmontar este equipo? Recibirás ${activo.desmonte}.`}>Desmontar</Accion>
-        <Accion ruta="/api/equipo/vender" cuerpo={{ id: activo.id }} confirmar={`¿Vender este equipo por ${fmt(activo.precio)} monedas?`}>Vender {fmt(activo.precio)}</Accion>
+        <Accion cls="pel" ruta="/api/equipo/desmontar" cuerpo={{ id: activo.id }} confirmar={`¿Desmontar este equipo? Recibirás ${activo.desmonte}.`}>Desmontar</Accion>
+        <Accion cls="pel" ruta="/api/equipo/vender" cuerpo={{ id: activo.id }} confirmar={`¿Vender este equipo por ${fmt(activo.precio)} monedas?`}>Vender {fmt(activo.precio)}</Accion>
       </div>
     </div>
   );
@@ -377,7 +394,7 @@ function Lotes({ d }) {
         <p className="mut peq">Vende todo el equipo que no llevas puesto hasta la rareza elegida.</p>
         <select className="txt" aria-label="Rareza máxima para vender" value={rarezaVenta} onChange={e => setRarezaVenta(e.target.value)}>{opciones}</select>
         <div className="btns uno">
-          <Accion ruta="/api/equipo/vender-hasta" cuerpo={{ rareza: rarezaVenta }} confirmar="¿Vender en lote? No se puede deshacer.">Vender en lote</Accion>
+          <Accion cls="pel" ruta="/api/equipo/vender-hasta" cuerpo={{ rareza: rarezaVenta }} confirmar="¿Vender en lote? No se puede deshacer.">Vender en lote</Accion>
         </div>
       </div>
       <div className="bloque vidrio">
@@ -391,7 +408,7 @@ function Lotes({ d }) {
         )}
         <div className="btns uno">
           <Accion
-            ruta="/api/equipo/desmontar-hasta" cuerpo={{ rareza: rarezaDesm }}
+            cls="pel" ruta="/api/equipo/desmontar-hasta" cuerpo={{ rareza: rarezaDesm }}
             motivo={!hay ? 'No hay equipo para desmontar con ese filtro.' : null}
             confirmar={lote ? `¿Desmontar ${lote.cantidad} ${plural}? Recibirás ${lote.desmonte}. No se puede deshacer.` : '¿Desmontar en lote? No se puede deshacer.'}
           >Desmontar en lote</Accion>
@@ -434,24 +451,23 @@ export default function Equipo({ d, base }) {
   const b = d.bonos || {};
   return (
     <>
+      <Grupo t="Equipo" primero />
       <Sec k="equipo-puesto-react" titulo="Equipado" extra={`${puestos}/${Object.keys(tipos).length}`}>
         <Muneco items={items} activo={activo} onSel={setSeleccion} clase={me?.clase?.clave} tipos={tipos} />
+        <Resumen d={d} />
       </Sec>
       <Sec k="equipo-react" titulo="Bolsa" extra={`${d.bolsa?.usados ?? items.length}/${d.bolsa?.max ?? '—'}`}>
         {items.length
           ? <Bolsa d={d} items={items} activo={activo} onSel={setSeleccion} tipos={tipos} />
           : <Vacio>No tienes equipo todavía. Consigue piezas jugando o en la tienda.</Vacio>}
       </Sec>
-      {activo && (
-        <>
-          <Titulo>Pieza seleccionada</Titulo>
-          <Detalle d={d} activo={activo} actual={actual} />
-        </>
-      )}
+      {activo && <Detalle d={d} activo={activo} actual={actual} />}
+      <Grupo t="Poder" s="Estadísticas y bonos del equipo" />
       <Estadisticas d={d} base={base || Date.now()} />
       <Sec k="equipo-bonos-react" titulo="Bonos del equipo" extra="">
         <Bonos b={b} />
       </Sec>
+      <Grupo t="Taller" s="Forja, reparaciones y gestión" />
       <Forjar d={d} tipos={tipos} />
       {d.reparacion?.cantidad > 0 && <Reparaciones d={d} />}
       {items.length > 0 && <Lotes d={d} />}
