@@ -2,6 +2,7 @@ import React from 'react';
 import { useEstado } from '../core/estado.js';
 import { irAjustes } from '../core/navegar.js';
 import { alternarAvisos, avisosActivos, avisosDisponibles } from '../core/avisos.js';
+import { NAVIDAD, Gorro, Guirnalda } from './Navidad.jsx';
 
 const CAMPANA = (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -34,6 +35,7 @@ export default function Cabecera({ panel, fino, oculta }) {
     <header className={fino ? 'top fino' : 'top'}>
       <a className="logo" href="/" aria-label="Isla">
         <img src="/logo-favicon.png?v=3" alt="" width="44" height="44" />
+        {NAVIDAD && <Gorro className="nv-gorro-logo" />}
         <span className="marca">Isla</span>
       </a>
       <div className="der-top" id="top-der" hidden={!panel}>
@@ -42,6 +44,7 @@ export default function Cabecera({ panel, fino, oculta }) {
           {AJUSTES}
         </button>
       </div>
+      {NAVIDAD && !fino && <Guirnalda className="nv-top" />}
     </header>
   );
 }

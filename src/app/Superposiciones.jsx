@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import { useEstado } from '../core/estado.js';
 import { cerrarHoja } from '../core/acciones.js';
+import { NAVIDAD, Guirnalda } from './Navidad.jsx';
 
 export function Hoja() {
   const h = useEstado(s => s.hoja);
@@ -15,6 +16,7 @@ export function Hoja() {
   return (
     <div className="sheet" id="hoja" hidden={!abierta} role="dialog" aria-modal="true" aria-labelledby="h-titulo">
       <div className={clase}>
+        {NAVIDAD && <Guirnalda className="nv-g-hoja" ancho={110} />}
         <img className="h-carta" id="h-carta" alt="" referrerPolicy="no-referrer" hidden={!(h && h.imagen)} src={(h && h.imagen) || undefined} />
         <div className="halo" id="halo" style={{ '--col': col, color: col }}>
           <span id="h-icono" dangerouslySetInnerHTML={{ __html: (h && h.icono) || '' }} />
