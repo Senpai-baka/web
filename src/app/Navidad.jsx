@@ -123,10 +123,10 @@ function Paisaje() {
           <circle key={i} cx={x} cy={y} r={i % 3 ? 0.8 : 1.3} style={{ animationDelay: (i * 0.37 % 3).toFixed(2) + 's' }} />
         ))}
       </g>
-      <circle cx="326" cy="36" r="40" fill="url(#nv-luna-g)" />
-      <circle cx="326" cy="36" r="15" className="nv-luna" />
-      <circle cx="321" cy="40" r="3.2" className="nv-crater" />
-      <circle cx="331" cy="31" r="2" className="nv-crater" />
+      <circle cx="320" cy="56" r="38" fill="url(#nv-luna-g)" />
+      <circle cx="320" cy="56" r="14" className="nv-luna" />
+      <circle cx="315" cy="60" r="3" className="nv-crater" />
+      <circle cx="325" cy="51" r="1.9" className="nv-crater" />
       <path d="M0 82 Q50 66 110 76 T230 70 T340 74 T400 68 V112 H0 Z" className="nv-loma-lejos" />
       <g className="nv-pinos-lejos">
         <Pino x={30} y={80} s={0.55} />
