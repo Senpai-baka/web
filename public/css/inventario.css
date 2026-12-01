@@ -305,6 +305,7 @@
   box-shadow: inset 0 0 12px color-mix(in srgb,var(--r,#c3bbdc) 22%,transparent);
 }
 .iv .slot.vacio {
+  padding: 0;
   border-style: dashed;
   border-color: rgba(205,190,235,.22);
   background: rgba(255,255,255,.02);
@@ -320,63 +321,68 @@
 
 .iv .pj.muneco {
   position: relative;
-  grid-template-columns: 68px minmax(0,1fr) 68px;
+  grid-template-columns: 56px minmax(0,1fr) 56px;
   grid-template-areas: "casco hero arma" "coraza hero guantes" "pantalones hero amuleto" "botas hero apoyo";
   align-items: center;
   justify-items: center;
-  gap: 4px 8px;
+  gap: 8px;
   margin-top: 12px;
-  padding: 12px 12px 10px;
+  padding: 14px 12px;
   border-radius: 18px;
   background:
-    radial-gradient(ellipse 60% 34% at 50% 64%,rgba(205,184,255,.2),transparent 70%),
+    radial-gradient(ellipse 58% 36% at 50% 66%,rgba(205,184,255,.22),transparent 72%),
     linear-gradient(170deg,#2a2040,var(--iv-card));
   box-shadow: inset 0 0 0 1px rgba(205,190,235,.1);
 }
 .iv .pj .hueco {
+  position: relative;
   display: grid;
   justify-items: center;
-  gap: 4px;
   width: 100%;
 }
 .iv .pj .hueco > span {
-  font-size: 11px;
-  font-weight: 700;
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
   white-space: nowrap;
-  color: var(--mut);
 }
 .iv .pj .hueco .slot {
+  align-self: start;
   width: 100%;
-  max-width: 54px;
+  max-width: 56px;
+  height: auto;
+  aspect-ratio: 1;
   font-size: 24px;
 }
 .iv .pj-hero {
+  position: relative;
   align-self: stretch;
+  display: grid;
+  place-items: center;
   width: 100%;
   aspect-ratio: auto;
   border-radius: 0;
   background: none;
-  position: relative;
-  display: grid;
-  place-items: center;
 }
 .iv .pj-hero::after {
   content: "";
   position: absolute;
-  left: 14%;
-  right: 14%;
-  bottom: 6%;
+  left: 12%;
+  right: 12%;
+  bottom: 4%;
   height: 14px;
   border-radius: 50%;
-  background: radial-gradient(ellipse,rgba(205,184,255,.5),transparent 70%);
+  background: radial-gradient(ellipse,rgba(205,184,255,.55),transparent 70%);
 }
 .iv .pj-svg {
   position: relative;
   z-index: 1;
   width: 100%;
-  max-width: 190px;
-  height: auto;
-  transform: translateY(-4%);
+  height: 100%;
+  max-height: 260px;
+  filter: drop-shadow(0 8px 10px rgba(0,0,0,.55));
 }
 
 .iv .iv-chips {
@@ -1036,9 +1042,10 @@
   }
   .iv .pj.muneco {
     grid-template-columns: 50px minmax(0,1fr) 50px;
+    gap: 6px;
   }
   .iv .pj .hueco .slot {
-    max-width: 48px;
+    max-width: 50px;
     font-size: 22px;
   }
 }
