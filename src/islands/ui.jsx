@@ -142,7 +142,7 @@ export const filas = (lista, vacio, fila) => lista.length ? lista.map(fila) : <V
 const CERRADAS = new Set([
   'heroe', 'mascota', 'clan', 'coleccion', 'reliquias', 'materiales', 'lote',
   'perfil-clan-react', 'perfil-mascota-react', 'perfil-coleccion-react', 'perfil-foto', 'perfil-avisos-react',
-  'h-raras', 'h-pre', 'lote-react', 'casa-react'
+  'h-clase', 'h-raras', 'h-pre', 'lote-react', 'casa-react'
 ]);
 export function Sec({ k, titulo, extra, children, abierta }) {
   return (
