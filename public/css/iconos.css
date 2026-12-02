@@ -66,3 +66,9 @@
 .ico-img[src*="/img/items/pack/"] {
   image-rendering: pixelated;
 }
+
+/* Hueco de equipo vacío: icono del tipo, apagado */
+.slot.vacio .ico-img {
+  opacity: 0.3;
+  filter: grayscale(0.7);
+}
