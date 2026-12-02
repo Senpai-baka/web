@@ -16,6 +16,7 @@ export const CARGAS = {
   encargos: () => import('../islands/Encargos.jsx'),
   encuentro: () => import('../islands/Encuentro.jsx'),
   alquimia: () => import('../islands/Alquimia.jsx'),
+  mina: () => import('../islands/Mina.jsx'),
   mundial: () => import('../islands/Mundial.jsx'),
   jugador: () => import('../islands/Jugador.jsx'),
   clanperfil: () => import('../islands/ClanPerfil.jsx')
