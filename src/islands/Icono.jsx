@@ -70,6 +70,40 @@ const valida = (k, porNombre) => {
 
 const ruta = k => BASE + (CLAVES.has(k) ? k : 'pack/' + PACK[k]) + '.png';
 
+// Equipo: un icono por tipo; el arma cambia según el emoji que mande el servidor.
+const EQUIPO = {
+  arma: 'longsword', casco: 'knight_helmet', coraza: 'plate_armor', pantalones: 'adventurer_pants',
+  guantes: 'steel_gauntlet', botas: 'iron_boots', amuleto: 'ruby_amulet', apoyo: 'coin_pouch'
+};
+const ARMA_EMOJI = {
+  '\u{1F5E1}': 'longsword', '\u2694': 'longsword', '\u{1F3F9}': 'longbow',
+  '\u{1FA84}': 'star_wand', '\u{1F531}': 'spear', '\u{1FA93}': 'battle_axe', '\u{1F528}': 'spiked_mace'
+};
+
+export function equipoUrl({ tipo, emoji } = {}) {
+  const e = String(emoji || '').replace(/\uFE0F/g, '');
+  const propio = (o, k) => (Object.prototype.hasOwnProperty.call(o, k) ? o[k] : null);
+  const f = (tipo === 'arma' && propio(ARMA_EMOJI, e)) || propio(EQUIPO, tipo);
+  return f ? BASE + 'pack/' + f + '.png' : null;
+}
+
+// Icono de una pieza de equipo; si no hay PNG (o falla) muestra el emoji.
+export function IconoEquipo({ tipo, emoji, cls = 'ico-slot' }) {
+  const src = equipoUrl({ tipo, emoji });
+  const [malo, setMalo] = useState(null);
+  if (!src || malo === src) return <>{emoji || ''}</>;
+  return (
+    <img
+      className={'ico-img' + (cls ? ' ' + cls : '')}
+      src={src}
+      alt=""
+      draggable="false"
+      decoding="async"
+      onError={() => setMalo(src)}
+    />
+  );
+}
+
 // Devuelve la URL del PNG o null si ese objeto no tiene imagen.
 export function iconoUrl({ clave, nombre, emoji } = {}) {
   const k = valida(slug(clave))
