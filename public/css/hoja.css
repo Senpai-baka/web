@@ -1,0 +1,184 @@
+.sheet .hoja {
+  --col: #a9b0c4;
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  padding: 12px 20px 20px;
+  overflow: hidden;
+  isolation: isolate;
+  text-align: center;
+  border-radius: 28px;
+  background: radial-gradient(110% 60% at 50% -8%,color-mix(in srgb,var(--col) 24%,transparent),transparent 70%),linear-gradient(180deg,#231c32,#171220 72%);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb,var(--col) 26%,rgba(205,190,235,.1)),0 24px 60px rgba(0,0,0,.5);
+}
+.sheet .hoja::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2px;
+  background: linear-gradient(90deg,transparent,var(--col),transparent);
+  opacity: .75;
+  pointer-events: none;
+}
+.sheet .hoja.leg {
+  box-shadow: inset 0 0 0 1.5px rgba(240,211,154,.6),0 24px 60px rgba(0,0,0,.5),0 0 44px rgba(240,211,154,.16);
+}
+.sheet .hoja.mal {
+  box-shadow: inset 0 0 0 1.5px rgba(255,143,160,.5),0 24px 60px rgba(0,0,0,.5);
+}
+.sheet .h-asa {
+  display: block;
+  width: 38px;
+  height: 4px;
+  margin: 0 auto 10px;
+  border-radius: 99px;
+  background: rgba(205,190,235,.22);
+}
+.sheet .h-carta {
+  width: 168px;
+  margin: 8px auto 16px;
+  border: 1px solid color-mix(in srgb,var(--col) 55%,transparent);
+  border-radius: 18px;
+  box-shadow: 0 12px 36px rgba(0,0,0,.5),0 0 34px color-mix(in srgb,var(--col) 30%,transparent);
+}
+.sheet .halo {
+  width: 112px;
+  height: 112px;
+  margin: 22px auto 20px;
+  border: 0;
+  background: radial-gradient(circle,color-mix(in srgb,var(--col) 34%,transparent),color-mix(in srgb,var(--col) 8%,transparent) 62%,transparent 72%);
+  box-shadow: inset 0 0 0 2px color-mix(in srgb,var(--col) 65%,transparent),0 0 34px color-mix(in srgb,var(--col) 30%,transparent);
+}
+.sheet .halo::before {
+  content: "";
+  position: absolute;
+  inset: -9px;
+  border: 1.5px dashed color-mix(in srgb,var(--col) 45%,transparent);
+  border-radius: 50%;
+  animation: hoja-gira 18s linear infinite;
+}
+.sheet .halo svg {
+  width: 50px;
+  height: 50px;
+}
+.sheet .hoja.nivel .halo {
+  margin: 26px auto 26px;
+}
+.sheet #h-zona {
+  font-size: 12.5px;
+  letter-spacing: .02em;
+}
+.sheet .hoja h2 {
+  margin: 4px 0 0;
+  font: 800 25px/1.15 var(--font);
+  letter-spacing: -.025em;
+}
+.sheet .rar {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 10px;
+  padding: 4px 12px;
+  border-radius: 99px;
+  background: color-mix(in srgb,currentColor 14%,transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb,currentColor 45%,transparent);
+  font: 800 11.5px/1.3 var(--font);
+  letter-spacing: .08em;
+}
+.sheet .rar:empty {
+  display: none;
+}
+.sheet .premios {
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  gap: 10px;
+  margin: 18px 0 4px;
+}
+.sheet .premios.dos {
+  grid-template-columns: repeat(2,minmax(0,1fr));
+}
+.sheet .premio {
+  --ac: var(--oro);
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  padding: 14px 10px 12px;
+  border-radius: 20px;
+  background: linear-gradient(160deg,color-mix(in srgb,var(--ac) 14%,rgba(16,13,23,.7)),rgba(16,13,23,.7));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb,var(--ac) 32%,transparent);
+  animation: premio-entra .45s cubic-bezier(.2,.9,.25,1.1) both;
+}
+.sheet .premio.xp {
+  --ac: var(--lav);
+  animation-delay: .1s;
+}
+.sheet .premio.neg {
+  --ac: var(--mal);
+}
+.sheet .premio svg {
+  width: 24px;
+  height: 24px;
+  margin-bottom: 4px;
+  color: var(--ac);
+}
+.sheet .premio b {
+  font: 800 28px/1.1 var(--font);
+  letter-spacing: -.03em;
+  font-variant-numeric: tabular-nums;
+  color: var(--petal);
+}
+.sheet .premio.neg b {
+  color: var(--mal);
+}
+.sheet .premio span {
+  font-size: 12px;
+  color: var(--mut);
+}
+.sheet .chips {
+  gap: 8px;
+  margin: 14px 0 4px;
+}
+.sheet .chips span {
+  padding: 6px 12px;
+  border: 0;
+  background: rgba(205,190,235,.08);
+  box-shadow: inset 0 0 0 1px rgba(205,190,235,.2);
+  font-size: 13px;
+}
+.sheet #h-espera {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: 14px 0 0;
+  font-size: 12.5px;
+}
+.sheet #h-espera::before {
+  content: "";
+  flex: none;
+  width: 14px;
+  height: 14px;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5l3 2'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5l3 2'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+.sheet #h-ok {
+  height: 50px;
+  margin-top: 18px;
+  border: 0;
+  border-radius: 15px;
+  background: var(--col);
+  color: #1a1020;
+  font: 900 15px/1 var(--font);
+  box-shadow: 0 8px 22px color-mix(in srgb,var(--col) 30%,transparent);
+}
+@keyframes hoja-gira {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes premio-entra {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(.94);
+  }
+}
