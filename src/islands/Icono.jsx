@@ -1,9 +1,7 @@
 import React, { useState } from 'react';
 
-// Carpeta pública con los PNG de objetos: public/img/items/<clave>.png
 const BASE = '/img/items/';
 
-// Claves que tienen PNG (nombre de archivo sin extensión).
 const CLAVES = new Set([
   'adamantita', 'ambar', 'cana', 'carbon', 'cofre_madera', 'cofre_oro', 'cofre_plata',
   'diamante', 'elixir_fuerza', 'elixir_furia', 'elixir_suerte', 'escudo', 'esencia_cazador',
@@ -12,7 +10,6 @@ const CLAVES = new Set([
   'pocion_energia', 'pocion_mayor', 'resina', 'rubi', 'tonico_fortuna'
 ]);
 
-// Otras claves/nombres con las que el servidor puede llamar al mismo objeto.
 const ALIAS = {
   cania: 'cana', cana_pescar: 'cana', cana_de_pescar: 'cana', cana_pesca: 'cana',
   lingote_hierro: 'hierro', lingote_oro: 'oro', lingote_mithril: 'mithril',
@@ -24,27 +21,32 @@ const ALIAS = {
   tronco: 'madera', ambar_fosil: 'ambar', hacha_lenador: 'hacha', pico_minero: 'pico'
 };
 
-// Iconos del pack (64x64, pixel art): public/img/items/pack/<archivo>.png
 const PACK = {
   amatista: 'amethyst_crystal', topacio: 'topaz_crystal', zafiro: 'sapphire_gem',
   esmeralda: 'emerald_gem', opalo: 'rainbow_gem', obsidiana: 'obsidian_crystal',
   pocion_vigor: 'amber_stamina_potion', brebaje_obsidiana: 'black_shadow_potion',
   tomo_sabio: 'gem_spellbook', menta: 'herb_bundle', ortiga: 'herb_bundle',
-  // aproximados
-  plata: 'iron_ingot', cobre: 'copper_coin', escama_leviatan: 'red_scale',
+  plata: 'mineral_plata', cobre: 'mineral_cobre', escama_leviatan: 'red_scale',
   savia: 'blue_slime_drop', abono: 'powder_jar', elixir_hallazgo: 'purple_magic_potion',
   elixir_titan: 'golden_elixir', cristal_vacio: 'crystal_ball', daily: 'royal_chest',
-  xp: 'rune_scroll'
+  xp: 'rune_scroll',
+  plomo: 'mineral_plomo', estano: 'mineral_estano', pirita: 'mineral_pirita',
+  cuarzo: 'mineral_cuarzo', jade: 'mineral_jade', platino: 'mineral_platino',
+  titanio: 'mineral_titanio', caracola: 'mat_caracola', coral: 'mat_coral',
+  tinta: 'mat_tinta', bellota: 'mat_bellota', madera_noble: 'mat_madera_noble',
+  corazon_bosque: 'mat_corazon_bosque', lavanda: 'hierba_lavanda',
+  flor_luna: 'hierba_flor_luna', raiz_sangre: 'hierba_raiz_sangre',
+  hoja_dragon: 'hierba_hoja_dragon', reloj_arena: 'obj_reloj_arena',
+  piel_coral: 'obj_piel_coral'
 };
 const enPack = k => Object.prototype.hasOwnProperty.call(PACK, k);
 
-// Solo por clave exacta: como palabra suelta en un texto ("XP +30") no deben sustituir al emoji.
 const SOLO_CLAVE = new Set(['xp', 'daily']);
 Object.assign(ALIAS, {
-  abono_magico: 'abono', daily_extra: 'daily', boost_xp: 'xp', boost_xp_x2: 'xp'
+  abono_magico: 'abono', daily_extra: 'daily', boost_xp: 'xp', boost_xp_x2: 'xp',
+  tinta_pulpo: 'tinta'
 });
 
-// Emoji de objetos sin ambigüedad (monedas, estrellas, etc. se dejan fuera a propósito).
 const EMOJI = {
   '🪵': 'madera', '⛏️': 'pico', '⛏': 'pico', '🪓': 'hacha', '🎣': 'cana',
   '🐟': 'pez', '🍣': 'filete', '🍄': 'hongo', '💎': 'diamante', '🐚': 'perla', '🦪': 'perla'
@@ -70,7 +72,6 @@ const valida = (k, porNombre) => {
 
 const ruta = k => BASE + (CLAVES.has(k) ? k : 'pack/' + PACK[k]) + '.png';
 
-// Equipo: un icono por tipo; el arma cambia según el emoji que mande el servidor.
 const EQUIPO = {
   arma: 'longsword', casco: 'knight_helmet', coraza: 'plate_armor', pantalones: 'adventurer_pants',
   guantes: 'steel_gauntlet', botas: 'iron_boots', amuleto: 'ruby_amulet', apoyo: 'coin_pouch'
@@ -87,7 +88,6 @@ export function equipoUrl({ tipo, emoji } = {}) {
   return f ? BASE + 'pack/' + f + '.png' : null;
 }
 
-// Icono de una pieza de equipo; si no hay PNG (o falla) muestra el emoji.
 export function IconoEquipo({ tipo, emoji, cls = 'ico-slot' }) {
   const src = equipoUrl({ tipo, emoji });
   const [malo, setMalo] = useState(null);
@@ -104,7 +104,6 @@ export function IconoEquipo({ tipo, emoji, cls = 'ico-slot' }) {
   );
 }
 
-// Devuelve la URL del PNG o null si ese objeto no tiene imagen.
 export function iconoUrl({ clave, nombre, emoji } = {}) {
   const k = valida(slug(clave))
     || valida(String(clave || '').toLowerCase())
@@ -115,7 +114,6 @@ export function iconoUrl({ clave, nombre, emoji } = {}) {
 
 export const tieneIcono = o => !!iconoUrl(o);
 
-// Imagen del objeto; si no hay PNG (o falla la carga) muestra el emoji de siempre.
 export function Icono({ clave, nombre, emoji, cls = '' }) {
   const src = iconoUrl({ clave, nombre, emoji });
   const [malo, setMalo] = useState(null);
@@ -132,7 +130,6 @@ export function Icono({ clave, nombre, emoji, cls = '' }) {
   );
 }
 
-// Versión en línea para textos: <Emo o={objeto} /> reemplaza a {objeto.emoji}.
 export function Emo({ o, clave, nombre, emoji }) {
   const c = clave ?? o?.clave ?? o?.k;
   const n = nombre ?? o?.nombre;
@@ -140,12 +137,9 @@ export function Emo({ o, clave, nombre, emoji }) {
   return <Icono clave={c} nombre={n} emoji={e} cls="ico-i" />;
 }
 
-// ---- Texto con emojis -> imágenes ------------------------------------------------
-// Para cadenas que llegan del servidor ("🪵 Madera x3", "Obtuviste 🧪 Poción mayor").
-// Mira el nombre que sigue al emoji; si coincide con un PNG lo sustituye. Si no, deja el emoji.
 const PICTO = /\p{Extended_Pictographic}(?:\ufe0f|\u200d\p{Extended_Pictographic})*/gu;
 const EMOJI_TEXTO = { ...EMOJI };
-delete EMOJI_TEXTO['💎']; // en texto suele ser la moneda de gemas
+delete EMOJI_TEXTO['💎'];
 
 function nombreTras(txt, desde) {
   const resto = txt.slice(desde).replace(/^[\s\ufe0f]+/, '');
@@ -192,7 +186,6 @@ function ImgTexto({ src, emoji }) {
   return <img className="ico-img ico-i" src={src} alt="" draggable="false" decoding="async" onError={() => setMalo(true)} />;
 }
 
-// <Rico>{'🪵 Madera x3'}</Rico>
 export function Rico({ children }) {
   return <>{conIconos(children)}</>;
 }
