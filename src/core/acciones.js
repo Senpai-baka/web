@@ -83,6 +83,7 @@ const icono = ruta => ruta.includes('/gacha') || ruta.includes('/cartas') ? ICON
     : ruta.includes('/loteria') ? ICONOS.dado
     : ruta.includes('/clan') ? ICONOS.clan
       : ruta.includes('/alquimia') ? ICONOS.alquimia
+        : ruta.includes('/mina') ? ICONOS.mine
         : ruta.includes('/mundial') ? ICONOS.mundial
           : ruta.includes('/encuentro') ? ICONOS.gacha
             : ruta.includes('granja') ? ICONOS.leaf
