@@ -35,6 +35,7 @@ export const RUTAS = {
   encargos: () => '/api/encargos',
   encuentro: () => '/api/encuentro',
   alquimia: () => '/api/alquimia',
+  mina: () => '/api/mina',
   mundial: () => '/api/mundial',
   clan: () => '/api/clan?q=' + enc(sel.clanQ),
   jugador: () => '/api/perfil?ref=' + enc(sel.jugRef),

@@ -209,14 +209,18 @@ const Tarjeta = memo(function Tarjeta({ k, a, tot, mult, ancha }) {
   const lista = rest === 0;
   const aro = <Aro k={k} icono={ICONOS[a.ic]} prog tot={tot} rest={rest} lista={lista} />;
   const est = <p className="est"><i /><span id={'t-' + k}>{actuando ? a.v : lista ? 'Listo' : tiempo(rest)}</span></p>;
+  const entra = k === 'minar';
+  const irMina = () => abrir('mina');
   const boton = (
-    <button className="accion" type="button" data-a={k} aria-disabled={String(!lista)} onClick={() => (actuando ? saltarAnimacion() : jugar(k))}>
+    <button className="accion" type="button" data-a={k} aria-disabled={String(!lista)} onClick={ev => { if (entra) ev.stopPropagation(); if (actuando) saltarAnimacion(); else jugar(k); }}>
       {actuando ? 'Saltar' : lista ? a.n : 'En espera'}
     </button>
   );
+  const alEntrar = entra ? { onClick: irMina, style: { '--z': a.z, cursor: 'pointer' } } : { style: { '--z': a.z } };
+  const accesoArte = entra ? { role: 'button', tabIndex: 0, 'aria-label': 'Abrir la mina automática', onKeyDown: ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); irMina(); } } } : null;
   return (
-    <div className={'zona' + (lista ? '' : ' espera') + (ancha ? ' ancha' : '') + (actuando ? ' actuando' : '')} id={'c-' + k} style={{ '--z': a.z }}>
-      <div className="arte"><Decor k={k} /><span className="zn">{a.l}</span>{aro}{actuando && <Actuando a={a} />}</div>
+    <div className={'zona' + (lista ? '' : ' espera') + (ancha ? ' ancha' : '') + (actuando ? ' actuando' : '')} id={'c-' + k} {...alEntrar}>
+      <div className="arte" {...accesoArte}><Decor k={k} /><span className="zn">{a.l}</span>{aro}{actuando && <Actuando a={a} />}</div>
       <div className="zc">{est}<Mult k={k} mult={mult} />{boton}</div>
     </div>
   );
