@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Sec, Vacio, Accion, Slot, Countdown } from '../ui.jsx';
 import { Grupo } from './comun.jsx';
-import { Emo } from '../Icono.jsx';
+import { Emo, IconoEquipo } from '../Icono.jsx';
 import { ORDEN_EQUIPO, claveEquipo, infoEquipo, colorEquipo, rangoEquipo } from '../rareza.js';
 import { aviso } from '../../bridge/acciones.js';
 import { useMe } from '../../bridge/store.js';
@@ -43,11 +43,11 @@ function Muneco({ items, activo, onSel, clase, tipos }) {
           <div className="hueco" key={tipo} style={{ gridArea: AREAS[tipo] }}>
             {it ? (
               <button type="button" className={`slot celda ${sel ? 'sel' : ''} ${brillo(it)}`} style={{ '--r': colorDe(it) }} onClick={() => onSel(it.id)} aria-label={it.etiqueta} aria-pressed={sel}>
-                <span className="si">{it.emoji || emoji}</span>
+                <span className="si"><IconoEquipo tipo={tipo} emoji={it.emoji || emoji} /></span>
                 {it.plus > 0 && <b className="mas">+{it.plus}</b>}
                 <i className="eq">E</i>
               </button>
-            ) : <div className="slot vacio" role="img" aria-label={`${nombre}: vacío`}><span className="si">{emoji}</span></div>}
+            ) : <div className="slot vacio" role="img" aria-label={`${nombre}: vacío`}><span className="si"><IconoEquipo tipo={tipo} emoji={emoji} /></span></div>}
             <span>{nombre}</span>
           </div>
         );
@@ -145,7 +145,7 @@ function Bolsa({ d, items, activo, onSel, tipos }) {
           const sel = mismo(it.id, activo?.id);
           return (
             <button key={it.id} type="button" className={`slot celda ${sel ? 'sel' : ''} ${brillo(it)}`} style={{ '--r': colorDe(it) }} aria-label={it.etiqueta} aria-pressed={sel} onClick={() => onSel(it.id)}>
-              <span className="si">{it.emoji || '🎒'}</span>
+              <span className="si"><IconoEquipo tipo={it.tipo} emoji={it.emoji || '🎒'} /></span>
               {it.plus > 0 && <b className="mas">+{it.plus}</b>}
               {it.equipado && <i className="eq">E</i>}
             </button>
@@ -322,7 +322,7 @@ function Detalle({ d, activo, actual }) {
   return (
     <div className="bloque vidrio detalle" style={{ '--r': colorDe(activo) }}>
       <div className="det-cab">
-        <Slot emoji={activo.emoji || '🎒'} color={colorDe(activo)} plus={activo.plus} />
+        <Slot emoji={activo.emoji || '🎒'} tipo={activo.tipo} color={colorDe(activo)} plus={activo.plus} />
         <div className="det-info">
           <div className="fila">
             <strong style={{ color: colorDe(activo) }}>{activo.etiqueta}</strong>
