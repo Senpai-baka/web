@@ -24,6 +24,26 @@ const ALIAS = {
   tronco: 'madera', ambar_fosil: 'ambar', hacha_lenador: 'hacha', pico_minero: 'pico'
 };
 
+// Iconos del pack (64x64, pixel art): public/img/items/pack/<archivo>.png
+const PACK = {
+  amatista: 'amethyst_crystal', topacio: 'topaz_crystal', zafiro: 'sapphire_gem',
+  esmeralda: 'emerald_gem', opalo: 'rainbow_gem', obsidiana: 'obsidian_crystal',
+  pocion_vigor: 'amber_stamina_potion', brebaje_obsidiana: 'black_shadow_potion',
+  tomo_sabio: 'gem_spellbook', menta: 'herb_bundle', ortiga: 'herb_bundle',
+  // aproximados
+  plata: 'iron_ingot', cobre: 'copper_coin', escama_leviatan: 'red_scale',
+  savia: 'blue_slime_drop', abono: 'powder_jar', elixir_hallazgo: 'purple_magic_potion',
+  elixir_titan: 'golden_elixir', cristal_vacio: 'crystal_ball', daily: 'royal_chest',
+  xp: 'rune_scroll'
+};
+const enPack = k => Object.prototype.hasOwnProperty.call(PACK, k);
+
+// Solo por clave exacta: como palabra suelta en un texto ("XP +30") no deben sustituir al emoji.
+const SOLO_CLAVE = new Set(['xp', 'daily']);
+Object.assign(ALIAS, {
+  abono_magico: 'abono', daily_extra: 'daily', boost_xp: 'xp', boost_xp_x2: 'xp'
+});
+
 // Emoji de objetos sin ambigüedad (monedas, estrellas, etc. se dejan fuera a propósito).
 const EMOJI = {
   '🪵': 'madera', '⛏️': 'pico', '⛏': 'pico', '🪓': 'hacha', '🎣': 'cana',
@@ -41,15 +61,22 @@ const slug = txt => String(txt || '')
   .filter(p => p && !PALABRAS_VACIAS.has(p))
   .join('_');
 
-const valida = k => (CLAVES.has(k) ? k : ALIAS[k] && CLAVES.has(ALIAS[k]) ? ALIAS[k] : null);
+const valida = (k, porNombre) => {
+  if (!k) return null;
+  if (CLAVES.has(k) || (enPack(k) && !(porNombre && SOLO_CLAVE.has(k)))) return k;
+  const a = ALIAS[k];
+  return a && (CLAVES.has(a) || enPack(a)) ? a : null;
+};
+
+const ruta = k => BASE + (CLAVES.has(k) ? k : 'pack/' + PACK[k]) + '.png';
 
 // Devuelve la URL del PNG o null si ese objeto no tiene imagen.
 export function iconoUrl({ clave, nombre, emoji } = {}) {
   const k = valida(slug(clave))
     || valida(String(clave || '').toLowerCase())
-    || valida(slug(nombre))
+    || valida(slug(nombre), true)
     || (emoji ? valida(EMOJI[emoji] || EMOJI[String(emoji).replace(/️/g, '')]) : null);
-  return k ? BASE + k + '.png' : null;
+  return k ? ruta(k) : null;
 }
 
 export const tieneIcono = o => !!iconoUrl(o);
