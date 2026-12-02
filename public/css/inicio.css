@@ -936,7 +936,7 @@
   inset: 0;
   z-index: 3;
   overflow: hidden;
-  background: rgba(14,10,20,.55);
+  background: radial-gradient(circle at 50% 50%,rgba(14,10,20,.22),rgba(14,10,20,.74));
   animation: act-entra .22s ease-out both;
 }
 #t-inicio .act-esc {
@@ -948,6 +948,10 @@
   height: 132px;
   margin: -66px 0 0 -66px;
   transform: scale(var(--esc));
+  animation: act-pop .36s cubic-bezier(.2,1.3,.4,1) both;
+}
+#t-inicio .rec .act-esc {
+  --esc: .78;
 }
 #t-inicio .zona .act-esc {
   --esc: .6;
@@ -955,6 +959,12 @@
 @keyframes act-entra {
   from {
     opacity: 0;
+  }
+}
+@keyframes act-pop {
+  from {
+    opacity: 0;
+    transform: scale(calc(var(--esc) * .55));
   }
 }
 @keyframes act-llena {

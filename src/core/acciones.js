@@ -1,5 +1,5 @@
 import { api } from '../lib/api.js';
-import { fmt, mmss, dur } from '../lib/format.js';
+import { mmss, dur } from '../lib/format.js';
 import * as store from '../state/panel.js';
 import { e, cambiar } from './estado.js';
 import { ACC, RAREZA, ICONOS } from './datos.js';
@@ -27,14 +27,12 @@ export function resumen(k, r) {
   const nom = rr ? rr[0] : '';
   const col = rr ? rr[1] : RAREZA.comun[1];
   const chips = [];
-  if (r.monedas) chips.push((r.monedas > 0 ? '+' : '−') + fmt(Math.abs(r.monedas)) + ' monedas');
-  if (r.xp) chips.push('+' + fmt(r.xp) + ' XP');
   if (r.subioNivel) chips.push('Subiste al nivel ' + r.subioNivel);
   if (r.evento) chips.push(r.evento);
   if (r.guardian && k !== 'cazar') chips.push(r.guardian.gana ? 'Derrotaste a ' + r.guardian.nombre : r.guardian.nombre + ' te hizo retroceder');
   if (r.extra) chips.push(...r.extra);
   const mal = r.monedas < 0 || !!(r.guardian && !r.guardian.gana);
-  return { chips, nom, col: mal ? '#dd8591' : col, mal, nivel: !!r.subioNivel };
+  return { chips, nom, col: mal ? '#dd8591' : col, mal, nivel: !!r.subioNivel, monedas: r.monedas || 0, xp: r.xp || 0 };
 }
 
 export function mostrarHoja(o) {
@@ -47,10 +45,10 @@ export function cerrarHoja() {
 }
 
 function mostrar(k, r) {
-  const { chips, nom, col, mal, nivel } = resumen(k, r);
+  const { chips, nom, col, mal, nivel, monedas, xp } = resumen(k, r);
   vibra(mal ? 70 : nivel ? [20, 40, 20, 40, 30] : [18, 40, 18]);
   mostrarHoja({
-    icono: ICONOS[ACC[k].ic], col, mal, nivel, rareza: nom, chips, titulo: r.titulo,
+    icono: ICONOS[ACC[k].ic], col, mal, nivel, rareza: nom, chips, monedas, xp, titulo: r.titulo,
     zona: ACC[k].p ? ACC[k].p + ' en ' + r.zona : r.zona,
     pie: r.espera ? 'Podrás volver en ' + dur(r.espera) + '.' : ''
   });
@@ -109,9 +107,9 @@ export async function publicar(b, ruta, cuerpo) {
       store.sel.gtSuya = 0;
     }
     if (d.resultado) {
-      const { chips, nom, col, mal, nivel } = resumen('', d.resultado);
+      const { chips, nom, col, mal, nivel, monedas, xp } = resumen('', d.resultado);
       mostrarHoja({
-        icono: icono(ruta), col, mal, nivel, rareza: /\/(raid|dados|noche)\b/.test(ruta) ? '' : nom, chips,
+        icono: icono(ruta), col, mal, nivel, rareza: /\/(raid|dados|noche)\b/.test(ruta) ? '' : nom, chips, monedas, xp,
         titulo: d.resultado.titulo, zona: d.resultado.zona,
         pie: d.mensaje && /\/(encuentro|alquimia|mundial)\//.test(ruta) ? d.mensaje
           : ruta.includes('/noche') && d.resultado.espera ? 'Podrás volver en ' + dur(d.resultado.espera) + '.' : '',
