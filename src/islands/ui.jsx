@@ -4,7 +4,7 @@ import { dur, fmt } from '../lib/format.js';
 import { API } from '../lib/api.js';
 import { useMe } from '../bridge/store.js';
 import { publicar, aviso, verJugador, verClan } from '../bridge/acciones.js';
-import { Icono } from './Icono.jsx';
+import { Icono, IconoEquipo } from './Icono.jsx';
 
 export const MEDALLA = ['🥇', '🥈', '🥉'];
 export const medalla = i => MEDALLA[i] || (i + 1) + '.';
@@ -95,10 +95,10 @@ export function Fila({ r, extra, valor, avatar }) {
   );
 }
 
-export function Slot({ emoji, cantidad, color, falta, plus, clave, nombre }) {
+export function Slot({ emoji, cantidad, color, falta, plus, clave, nombre, tipo }) {
   return (
     <span className={`slot${falta ? ' falta' : ''}`} style={{ '--r': color }} aria-hidden="true">
-      <span className="si"><Icono clave={clave} nombre={nombre} emoji={emoji || '📦'} cls="ico-slot" /></span>
+      <span className="si">{tipo ? <IconoEquipo tipo={tipo} emoji={emoji || '📦'} /> : <Icono clave={clave} nombre={nombre} emoji={emoji || '📦'} cls="ico-slot" />}</span>
       {cantidad !== undefined && <i className="n">{cantidad}</i>}
       {plus > 0 && <b className="mas">+{plus}</b>}
     </span>
