@@ -5,7 +5,7 @@ import { Emo, IconoEquipo } from '../Icono.jsx';
 import { ORDEN_EQUIPO, claveEquipo, infoEquipo, colorEquipo, rangoEquipo } from '../rareza.js';
 import { aviso } from '../../bridge/acciones.js';
 import { useMe } from '../../bridge/store.js';
-import { Sprite, hojaHeroe } from '../Sprite.jsx';
+import { Sprite, Caballero, hojaHeroe } from '../Sprite.jsx';
 import { fmt } from '../../lib/format.js';
 
 const TIPOS = { arma: ['Arma', '🗡️'], casco: ['Casco', '⛑️'], coraza: ['Coraza', '🛡️'], pantalones: ['Pantalones', '👖'], guantes: ['Guantes', '🧤'], botas: ['Botas', '🥾'], amuleto: ['Amuleto', '📿'], apoyo: ['Apoyo', '🎒'] };
@@ -26,7 +26,7 @@ function Heroe({ clase }) {
   const hoja = hojaHeroe(clase);
   return (
     <svg className="pj-svg" viewBox="14 56 132 132" aria-hidden="true">
-      <Sprite hoja={hoja} cuadro={0} />
+      {hoja.caballero ? <Caballero /> : <Sprite hoja={hoja} cuadro={0} />}
     </svg>
   );
 }
