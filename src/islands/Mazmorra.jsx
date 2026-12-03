@@ -5,7 +5,7 @@ import { arteMonstruo, arteHeroe, colorMonstruo, nombreLimpio } from '../lib/art
 import { Countdown, Accion } from './ui.jsx';
 import { conIconos } from './Icono.jsx';
 import Cabeza from './Cabeza.jsx';
-import { Sprite, useCuadro, hojaHeroe, hojaMonstruo } from './Sprite.jsx';
+import { Sprite, Caballero, useCuadro, hojaHeroe, hojaMonstruo } from './Sprite.jsx';
 
 const ARTE = (
   <svg viewBox="0 0 400 110" preserveAspectRatio="xMidYMax slice">
@@ -45,11 +45,23 @@ const AURA_JEFE = '<defs><radialGradient id="cbAuraE"><stop offset="0" stop-colo
 const SOMBRA_HEROE = '<ellipse cx="80" cy="178" rx="32" ry="5" fill="#000" opacity=".4"/>';
 const SOMBRA_MON = '<ellipse cx="300" cy="178" rx="42" ry="5" fill="#000" opacity=".4"/>';
 
-function HeroeSprite({ hoja, buff, ataca, estocada, golpeado, cae }) {
+function HeroeCuadro({ hoja, ataca, golpeado, cae }) {
   const tramos = [];
   if (ataca) tramos.push([0, 600, 1]);
   if (golpeado) tramos.push([350, 850, 2]);
   const f = useCuadro(tramos, cae ? 2 : 0);
+  return <Sprite hoja={hoja} cuadro={f} />;
+}
+
+function HeroeCaballero({ ataca, golpeado, cae }) {
+  const plan = [];
+  if (ataca) plan.push([0, 'ataque']);
+  if (golpeado) plan.push([ataca ? 450 : 350, cae ? 'muerte' : 'bloqueo']);
+  else if (cae && ataca) plan.push([700, 'muerte']);
+  return <Caballero plan={plan} fin={cae ? 'muerte' : null} />;
+}
+
+function HeroeSprite({ hoja, buff, ataca, estocada, golpeado, cae }) {
   return (
     <>
       {buff && (
@@ -59,9 +71,13 @@ function HeroeSprite({ hoja, buff, ataca, estocada, golpeado, cae }) {
         </>
       )}
       <g dangerouslySetInnerHTML={{ __html: SOMBRA_HEROE }} />
-      <g className={estocada ? 'cb-sp-estocada' : ''}>
-        <g className="cb-idle h"><Sprite hoja={hoja} cuadro={f} /></g>
-      </g>
+      {hoja.caballero
+        ? <HeroeCaballero ataca={!!ataca} golpeado={!!golpeado} cae={!!cae} />
+        : (
+          <g className={estocada ? 'cb-sp-estocada' : ''}>
+            <g className="cb-idle h"><HeroeCuadro hoja={hoja} ataca={ataca} golpeado={golpeado} cae={cae} /></g>
+          </g>
+        )}
     </>
   );
 }
