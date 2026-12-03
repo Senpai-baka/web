@@ -45,7 +45,7 @@ export function Sprite({ hoja, cuadro }) {
 const CELDA = 256;
 const CAB_ANIM = {
   idle: { src: 'caballero_idle.png', n: 8, cols: 8, fps: 8, loop: true },
-  ataque: { src: 'caballero_ataque.png', n: 8, cols: 8, fps: 12 },
+  ataque: { src: 'caballero_ataque.png', n: 8, cols: 8, fps: 12, cw: 320 },
   bloqueo: { src: 'caballero_bloqueo.png', n: 6, cols: 6, fps: 10 },
   muerte: { src: 'caballero_muerte.png', n: 10, cols: 8, fps: 10, hold: true }
 };
@@ -99,13 +99,14 @@ function useCaballero(plan, fin) {
 export function Caballero({ plan = [], fin = null }) {
   const { anim, f } = useCaballero(plan, fin);
   const a = CAB_ANIM[anim];
+  const cw = a.cw || CELDA;
   const { tam, cx, suelo } = CAB_GEO;
   const col = f % a.cols;
   const fila = Math.floor(f / a.cols);
   const filas = Math.ceil(a.n / a.cols);
   return (
-    <svg x={cx - tam / 2} y={suelo - tam * 224 / CELDA} width={tam} height={tam} viewBox={`${col * CELDA} ${fila * CELDA} ${CELDA} ${CELDA}`} overflow="hidden" aria-hidden="true">
-      <image href={BASE + a.src} width={a.cols * CELDA} height={filas * CELDA} style={{ imageRendering: 'pixelated' }} />
+    <svg x={cx - tam / 2} y={suelo - tam * 224 / CELDA} width={tam * cw / CELDA} height={tam} viewBox={`${col * cw} ${fila * CELDA} ${cw} ${CELDA}`} overflow="hidden" aria-hidden="true">
+      <image href={BASE + a.src} width={a.cols * cw} height={filas * CELDA} style={{ imageRendering: 'pixelated' }} />
     </svg>
   );
 }
