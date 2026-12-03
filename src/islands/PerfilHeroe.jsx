@@ -11,6 +11,13 @@ const Pips = ({ n, m }) => (
   </span>
 );
 
+const RETRATOS = ['guerrero', 'mago', 'ladron', 'mercader'];
+
+function Retrato({ id, tam }) {
+  if (!RETRATOS.includes(id)) return null;
+  return <img src={`/img/personajes/${id}.png`} width={tam} height={tam} alt="" loading="lazy" style={{ flex: 'none', objectFit: 'contain', filter: 'drop-shadow(0 2px 3px rgba(0,0,0,.45))' }} />;
+}
+
 const Dato = ({ ok, children }) => <li className={ok ? 'ok' : 'no'}>{ok ? '✓' : '○'} {children}</li>;
 
 function Clase({ d, base }) {
@@ -37,12 +44,16 @@ function Clase({ d, base }) {
         {d.clases.lista.map(k => (
           <details className={'bloque vidrio clase ' + (k.actual ? 'actual' : '')} key={k.id} open={k.actual}>
             <summary className="clase-sum">
+              <Retrato id={k.id} tam={44} />
               <strong>{k.emoji} {k.nombre}</strong>
               {k.actual && <span className="etiq">Tu clase</span>}
               <span className="mut peq clase-n">{k.habilidades.length} {k.habilidades.length === 1 ? 'habilidad' : 'habilidades'}</span>
               <i className="chev" />
             </summary>
-            <p className="mut peq">{k.desc}</p>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+              <Retrato id={k.id} tam={88} />
+              <p className="mut peq" style={{ flex: 1 }}>{k.desc}</p>
+            </div>
             <div className="habs">
               {k.habilidades.map(h => (
                 <div className={'hab ' + (h.abierta ? '' : 'cerrada')} key={h.n}>
