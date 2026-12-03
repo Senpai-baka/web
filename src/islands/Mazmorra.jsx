@@ -177,11 +177,12 @@ function BarraRun({ r, base }) {
 }
 
 function Energia({ h }) {
-  if (!h) return null;
+  if (!h || !h.habilidades.some(x => !x.bloqueada)) return null;
   return (
     <div className="cb-ener">
       <span>Energía</span>
       {Array.from({ length: h.energia.max }, (_, i) => <i key={i} className={`pip ${i < h.energia.n ? 'on' : ''}`} />)}
+      <b>{h.energia.n}/{h.energia.max}</b>
     </div>
   );
 }
@@ -194,7 +195,7 @@ function Tier({ d, t, base }) {
   const muyBajo = d.nivel < t.nivelMin;
   const motivoNivel = muyBajo ? `Se desbloquea en el nivel ${t.nivelMin}.` : `Solo para niveles ${t.nivelMin} a ${t.nivelMax}. Tu nivel: ${d.nivel}.`;
   const motivo = t.bloqueada ? motivoNivel : espera ? 'Tus heridas siguen frescas.' : '';
-  const entrar = (extra, txt) => <Accion ruta="/api/mazmorra/entrar" cuerpo={{ mazmorra: t.clave, ...extra }} motivo={motivo}>{txt}</Accion>;
+  const entrar = (extra, txt, cls) => <Accion ruta="/api/mazmorra/entrar" cuerpo={{ mazmorra: t.clave, ...extra }} motivo={motivo} cls={cls}>{txt}</Accion>;
   return (
     <div className={'bloque vidrio mz-tier' + (t.bloqueada ? ' bloq' : '')}>
       <div className="mz-puerta" aria-hidden="true"><span>{t.bloqueada ? '🔒' : t.emoji}</span></div>
@@ -213,10 +214,10 @@ function Tier({ d, t, base }) {
       </ul>
       {t.check ? <p className="mz-guardado">Guardado en el piso <b>{t.check}</b>{t.record > t.check ? ` · récord piso ${t.record}` : ''}</p> : null}
       {!t.bloqueada && espera && <p className="peq">Podrás entrar en <Countdown fin={base + d.esperaS * 1000} /></p>}
-      <div className="btns">
-        {entrar({}, (t.check ? 'Continuar piso ' + t.check : 'Entrar') + ' · ' + fmt(e.normal))}
-        {entrar({ seguro: true }, 'Con seguro · ' + fmt(e.normal + e.seguro))}
-        {t.check ? entrar({ inicio: true }, 'Desde piso 1 · ' + fmt(e.inicio)) : null}
+      <div className="mz-acciones">
+        {entrar({}, (t.check ? 'Continuar piso ' + t.check : 'Entrar') + ' · ' + fmt(e.normal), 'mz-b pri')}
+        {entrar({ seguro: true }, 'Con seguro · ' + fmt(e.normal + e.seguro), 'mz-b')}
+        {t.check ? entrar({ inicio: true }, 'Desde piso 1 · ' + fmt(e.inicio), 'mz-b') : null}
       </div>
     </div>
   );
@@ -226,7 +227,7 @@ function Entrada({ d, base }) {
   const e = d.entrada;
   const espera = d.esperaS > 0;
   const motivo = espera && 'Tus heridas siguen frescas.';
-  const entrar = (cuerpo, txt) => <Accion ruta="/api/mazmorra/entrar" cuerpo={cuerpo} motivo={motivo}>{txt}</Accion>;
+  const entrar = (cuerpo, txt, cls) => <Accion ruta="/api/mazmorra/entrar" cuerpo={cuerpo} motivo={motivo} cls={cls}>{txt}</Accion>;
   if (d.mazmorras && d.mazmorras.length) {
     return (
       <>
@@ -234,10 +235,10 @@ function Entrada({ d, base }) {
           <h2>Elige tu mazmorra</h2>
           <p className="mut peq">Cada piso genera enemigos de tu nivel o más fuertes, adaptados a tu fuerza, vida y equipo.</p>
           <ul>
-            <li><b>Jefes</b><span>Cada {d.jefeCada} pisos y siempre sueltan equipo.</span></li>
-            <li><b>Si caes</b><span>Pierdes el {d.perdida}% de las monedas reunidas; conservas equipo y cofres.</span></li>
-            <li><b>Seguro</b><span>Evita perder monedas y retroceder al caer.</span></li>
-            <li><b>Reingreso</b><span>Puedes volver a entrar cada {d.esperaTotalMin} minutos.</span></li>
+            <li><b>👑 Jefes</b><span>Cada {d.jefeCada} pisos y siempre sueltan equipo.</span></li>
+            <li><b>💀 Si caes</b><span>Pierdes el {d.perdida}% de las monedas reunidas; conservas equipo y cofres.</span></li>
+            <li><b>🛡️ Seguro</b><span>Evita perder monedas y retroceder al caer.</span></li>
+            <li><b>⏳ Reingreso</b><span>Puedes volver a entrar cada {d.esperaTotalMin} minutos.</span></li>
           </ul>
           {d.esperaS > 0 && <p className="peq">Podrás entrar en <Countdown fin={base + d.esperaS * 1000} /></p>}
         </div>
@@ -254,10 +255,10 @@ function Entrada({ d, base }) {
       </p>
       {d.check ? <p className="peq">💾 Guardado: piso {d.check}</p> : null}
       {espera && <p className="peq">Podrás entrar en <Countdown fin={base + d.esperaS * 1000} /></p>}
-      <div className="btns">
-        {entrar({}, (d.check ? 'Continuar piso ' + d.check : 'Entrar') + ' · ' + fmt(e.normal))}
-        {entrar({ seguro: true }, 'Con seguro · ' + fmt(e.normal + e.seguro))}
-        {d.check ? entrar({ inicio: true }, 'Desde piso 1 · ' + fmt(e.inicio)) : null}
+      <div className="mz-acciones">
+        {entrar({}, (d.check ? 'Continuar piso ' + d.check : 'Entrar') + ' · ' + fmt(e.normal), 'mz-b pri')}
+        {entrar({ seguro: true }, 'Con seguro · ' + fmt(e.normal + e.seguro), 'mz-b')}
+        {d.check ? entrar({ inicio: true }, 'Desde piso 1 · ' + fmt(e.inicio), 'mz-b') : null}
       </div>
       <p className="mut peq" style={{ marginTop: 8 }}>El seguro evita perder monedas y retroceder al caer.</p>
     </div>
@@ -274,6 +275,7 @@ function Combate({ d, r, c, h, clase, base }) {
 
   const log = c.log.slice(-3);
   const motivoP = motivoPocion(d, r);
+  const habs = h ? h.habilidades.filter(x => !x.bloqueada) : [];
   return (
     <>
       <BarraRun r={r} base={base} />
@@ -285,26 +287,28 @@ function Combate({ d, r, c, h, clase, base }) {
           ? log.map((l, i) => <p key={i} className={i === log.length - 1 ? 'nuevo' : ''}>{conIconos(t(l))}</p>)
           : <p>Elige tu primera acción.</p>}
       </div>
-      <Energia h={h} />
       <div className="cb-prim">
         <Accion ruta="/api/mazmorra/golpe" cls="cb-acc cb-golpe"><b>⚔️ Golpe</b><small>Ataque básico</small></Accion>
         <Accion ruta="/api/mazmorra/pocion" cls="cb-acc cb-poc" motivo={motivoP}><b>🧪 Poción</b><small>{d.pociones} en la bolsa</small></Accion>
       </div>
-      {h && h.habilidades.length > 0 && (
-        <div className="cb-habs">
-          {h.habilidades.map(x => {
-            const motivo = x.bloqueada ? 'Se desbloquea en el nivel ' + x.nivel + '.' : x.sinEnergia ? 'No tienes energía suficiente.' : '';
-            return (
-              <Accion key={x.n} ruta="/api/mazmorra/habilidad" cuerpo={{ n: x.n }} cls="cb-acc cb-hab-b" motivo={motivo}>
+      {habs.length > 0 && (
+        <>
+          <div className="cb-habs-h">
+            <span>Habilidades</span>
+            <Energia h={h} />
+          </div>
+          <div className="cb-habs">
+            {habs.map(x => (
+              <Accion key={x.n} ruta="/api/mazmorra/habilidad" cuerpo={{ n: x.n }} cls="cb-acc cb-hab-b" motivo={x.sinEnergia ? 'No tienes energía suficiente.' : ''}>
                 <span className="cb-hn">{t(x.nombre)}</span>
-                {x.bloqueada ? <span className="cb-lock">🔒 Nv {x.nivel}</span> : <span className="cb-hc">{'⚡'.repeat(x.costo)}</span>}
+                <span className="cb-hc">{'⚡'.repeat(x.costo)}</span>
                 <span className="cb-hd">{t(x.desc) || 'Ataque potenciado'}</span>
               </Accion>
-            );
-          })}
-        </div>
+            ))}
+          </div>
+        </>
       )}
-      <p className="mut peq" style={{ marginTop: 10 }}>
+      <p className="cb-nota">
         No puedes salir ni descansar en pleno combate. Si caes, pierdes el {d.perdida}% de lo reunido.
       </p>
     </>
@@ -322,14 +326,14 @@ function Descanso({ d, r, h, clase, base }) {
         hp={r.hp} hpMax={r.hpMax} ehp={s.hp} ehpMax={s.hp} u={null} />
       <Amenaza m={s} />
       <Energia h={h} />
-      <div className="btns">
-        <Accion ruta="/api/mazmorra/pelear" motivo={expirada}>⚔️ Pelear</Accion>
-        <Accion ruta="/api/mazmorra/avanzar" motivo={expirada}>⚡ Auto</Accion>
-        <Accion ruta="/api/mazmorra/curar" motivo={motivoPocion(d, r)}>{'Poción (' + d.pociones + ')'}</Accion>
-        <Accion ruta="/api/mazmorra/descansar" motivo={llena}>{'Posada · ' + fmt(r.posada)}</Accion>
-        <Accion ruta="/api/mazmorra/salir" confirmar="Saldrás con lo reunido hasta ahora. ¿Continuar?">Salir y cobrar</Accion>
+      <div className="mz-acciones">
+        <Accion ruta="/api/mazmorra/pelear" motivo={expirada} cls="mz-b pri">⚔️ Pelear</Accion>
+        <Accion ruta="/api/mazmorra/avanzar" motivo={expirada} cls="mz-b">⚡ Auto</Accion>
+        <Accion ruta="/api/mazmorra/curar" motivo={motivoPocion(d, r)} cls="mz-b poc">{'🧪 Poción (' + d.pociones + ')'}</Accion>
+        <Accion ruta="/api/mazmorra/descansar" motivo={llena} cls="mz-b">{'🛏️ Posada · ' + fmt(r.posada)}</Accion>
+        <Accion ruta="/api/mazmorra/salir" confirmar="Saldrás con lo reunido hasta ahora. ¿Continuar?" cls="mz-b salir">Salir y cobrar</Accion>
       </div>
-      <p className="mut peq" style={{ marginTop: 8 }}>⚔️ Pelear: tú eliges cada acción. ⚡ Auto: el combate se resuelve solo.</p>
+      <p className="cb-nota">⚔️ Pelear: tú eliges cada acción. ⚡ Auto: el combate se resuelve solo.</p>
     </>
   );
 }
