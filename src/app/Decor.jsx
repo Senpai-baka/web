@@ -250,6 +250,55 @@ const Trabajo = () => (
   </svg>
 );
 
+const Fiesta = () => (
+  <svg {...ancho}>
+    <defs>
+      <linearGradient id="dvn-a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#ff7ac8" stopOpacity=".55" /><stop offset="1" stopColor="#ff7ac8" stopOpacity="0" /></linearGradient>
+      <linearGradient id="dvn-b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#7ad7ff" stopOpacity=".5" /><stop offset="1" stopColor="#7ad7ff" stopOpacity="0" /></linearGradient>
+    </defs>
+    <path d="M156 8L116 76H196Z" fill="url(#dvn-a)" {...A('sweep', 5, 0, TOP)} />
+    <path d="M156 8L132 76H180Z" fill="url(#dvn-b)" {...A('sweep', 6.5, -2, TOP)} />
+    <path d="M96 76V62H112V76ZM114 76V56H130V76ZM132 76V64H146V76ZM148 76V58H164V76ZM166 76V64H182V76ZM184 76V54H202V76ZM204 76V60H222V76Z" fill="#150d1a" opacity=".92" />
+    <g fill="#ffd28a">
+      <rect x="119" y="62" width="3" height="3" {...A('tw', 3.2)} />
+      <rect x="153" y="64" width="3" height="3" {...A('tw', 4, -1)} />
+      <rect x="190" y="60" width="3" height="3" {...A('tw', 3.6, -2)} />
+    </g>
+    <g fill="#ff7ac8">
+      <rect x="136" y="69" width="3" height="3" {...A('tw', 3.8, -0.6)} />
+      <rect x="171" y="69" width="3" height="3" {...A('tw', 4.2, -1.8)} />
+      <rect x="210" y="66" width="3" height="3" {...A('tw', 3.4, -2.6)} />
+    </g>
+    <g {...A('swing', 4, 0, TOP)}>
+      <path d="M156 0V6" stroke="#d9cdf2" strokeWidth="1" />
+      <circle cx="156" cy="15" r="9" fill="#d9cdf2" />
+      <path d="M147 15H165M156 6V24M149.5 9.5Q156 13 162.5 9.5M149.5 20.5Q156 17 162.5 20.5" stroke="#8a7fa8" strokeWidth=".7" fill="none" />
+      <circle cx="153" cy="12" r="2.6" fill="#fff" opacity=".75" />
+    </g>
+    <g transform="translate(7 0)">
+      <path d="M122 28H146L134 44Z" fill="#f48fb1" fillOpacity=".3" stroke="#ffd9ec" strokeWidth="1.4" strokeLinejoin="round" />
+      <path d="M126 33H142L134 44Z" fill="#f48fb1" opacity=".85" />
+      <path d="M134 44V57M127 58H141" stroke="#ffd9ec" strokeWidth="1.4" strokeLinecap="round" />
+      <path d="M143 21L133 37" stroke="#8fc4ad" strokeWidth="1" strokeLinecap="round" />
+      <circle cx="143" cy="21" r="2" fill="#ffd35c" />
+      <circle cx="131" cy="38" r="1" fill="#fff" {...A('rise', 2.8, 0, { '--o': 0.7 })} />
+      <circle cx="136" cy="39" r="1.2" fill="#fff" {...A('rise', 3.4, -1.1, { '--o': 0.7 })} />
+      <circle cx="134" cy="36" r=".9" fill="#fff" {...A('rise', 3, -2, { '--o': 0.7 })} />
+    </g>
+    <g>
+      <g style={{ '--dx': '-8px', '--rot': '260deg' }}><rect x="126" y="-4" width="3" height="5" fill="#ff7ac8" {...A('fall', 5, -0.5)} /></g>
+      <g style={{ '--dx': '10px', '--rot': '-300deg' }}><rect x="142" y="-4" width="3" height="5" fill="#7ad7ff" {...A('fall', 6, -2)} /></g>
+      <g style={{ '--dx': '-6px', '--rot': '220deg' }}><rect x="170" y="-4" width="3" height="5" fill="#ffd35c" {...A('fall', 5.4, -3.2)} /></g>
+      <g style={{ '--dx': '12px', '--rot': '-240deg' }}><rect x="150" y="-4" width="3" height="5" fill="#8fc4ad" {...A('fall', 6.2, -1)} /></g>
+      <g style={{ '--dx': '-10px', '--rot': '300deg' }}><rect x="180" y="-4" width="3" height="5" fill="#ff7ac8" {...A('fall', 5.6, -4)} /></g>
+      <g style={{ '--dx': '8px', '--rot': '-200deg' }}><rect x="162" y="-4" width="3" height="5" fill="#7ad7ff" {...A('fall', 6.6, -3.6)} /></g>
+    </g>
+    <Brillo x={172} y={32} s={1.1} t={2.4} color="#ffe3f1" />
+    <Brillo x={124} y={20} d={-1} t={2.8} color="#ffe3f1" />
+    <Brillo x={158} y={50} s={0.8} d={-1.8} t={2.6} color="#ffe3f1" />
+  </svg>
+);
+
 const Mazmorra = () => (
   <svg {...banner}>
     <defs>
@@ -581,7 +630,7 @@ const Alquimia = () => (
 
 const ESCENAS = {
   minar: Minar, talar: Talar, pescar: Pescar, cazar: Cazar,
-  crimen: Crimen, daily: Diaria, work: Trabajo,
+  crimen: Crimen, daily: Diaria, work: Trabajo, slut: Fiesta,
   mazmorra: Mazmorra, sala: Sala, raid: Raid, encuentro: Encuentro, gacha: Gacha,
   clan: Clan, mundial: Mundial, encargos: Encargos, alquimia: Alquimia
 };

@@ -54,16 +54,23 @@ function mostrar(k, r) {
   });
 }
 
+function fijarEspera(k, r) {
+  if (!ACC[k] || !ACC[k].ruta || !r || !r.espera) return;
+  cambiar({ fin: { ...e.fin, [k]: Date.now() + r.espera * 1000 }, tot: { ...e.tot, [k]: r.espera } });
+}
+
 export async function jugar(k) {
   if (e.ocupado) return;
   const rest = Math.ceil((e.fin[k] - Date.now()) / 1000);
   if (rest > 0) return aviso('Aún faltan ' + tiempo(rest) + ' para volver a ' + ACC[k].ya + '.');
   cambiar({ ocupado: true, anim: k });
   try {
-    const [d] = await Promise.all([api('/api/rpg/' + k, {}), esperaAnim()]);
+    const [d] = await Promise.all([api(ACC[k].ruta || '/api/rpg/' + k, {}), esperaAnim()]);
     cambiar({ anim: null });
     store.vaciar();
-    aplicar(d.me);
+    if (d.me) aplicar(d.me);
+    else await refrescar();
+    fijarEspera(k, d.resultado);
     mostrar(k, d.resultado);
   } catch (err) {
     cambiar({ anim: null });
@@ -101,6 +108,7 @@ export async function publicar(b, ruta, cuerpo) {
     const d = await api(ruta, cuerpo);
     store.vaciar();
     if (d.me) aplicar(d.me);
+    else if (ruta.includes('/noche')) await refrescar();
     if (ruta.includes('/gacha') || ruta.includes('/raid')) cargarEventos(true);
     if (ruta.includes('/gacha/')) {
       sondearAbiertas();
@@ -108,6 +116,7 @@ export async function publicar(b, ruta, cuerpo) {
       store.sel.gtSuya = 0;
     }
     if (d.resultado) {
+      fijarEspera(Object.keys(ACC).find(x => ACC[x].ruta === ruta), d.resultado);
       const { chips, nom, col, mal, nivel, monedas, xp } = resumen('', d.resultado);
       mostrarHoja({
         icono: icono(ruta), col, mal, nivel, rareza: /\/(raid|dados|noche)\b/.test(ruta) ? '' : nom, chips, monedas, xp,
