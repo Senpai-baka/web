@@ -1,6 +1,10 @@
 {
   "rewrites": [
     {
+      "source": "/api/noche",
+      "destination": "https://painful-ursulina-jkw-95aeea78.cloud.mistral.run/api/noche"
+    },
+    {
       "source": "/api/:path*",
       "destination": "https://protective-lorrin-jkw-b75ed214.koyeb.app/api/:path*"
     }
