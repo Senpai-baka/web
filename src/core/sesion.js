@@ -52,8 +52,11 @@ export function aplicar(d, instante) {
   const fin = {};
   const tot = {};
   for (const k in ACC) {
-    fin[k] = t + (d.esperas[k] || 0) * 1000;
-    if (d.totales ? d.totales[k] !== undefined : true) tot[k] = d.totales ? d.totales[k] : ACC[k].tot;
+    const alias = ACC[k].alias;
+    fin[k] = t + (d.esperas[k] || (alias && d.esperas[alias]) || 0) * 1000;
+    const dado = d.totales ? (d.totales[k] !== undefined ? d.totales[k] : alias ? d.totales[alias] : undefined) : ACC[k].tot;
+    const total = dado !== undefined ? dado : ACC[k].ruta ? (e.tot[k] || ACC[k].tot) : undefined;
+    if (total !== undefined) tot[k] = total;
   }
   cambiar({ me: d, meT: t, fin, tot });
   if (!instante) guardarCache(d, t);
